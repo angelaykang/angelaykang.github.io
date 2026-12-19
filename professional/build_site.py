@@ -14,8 +14,8 @@ EMAIL = "angelakang02@gmail.com"
 GITHUB = "https://github.com/angelaykang"
 LINKEDIN = "https://www.linkedin.com/in/angelaykang/"
 INTRO = (
-    "I build statistical models, machine learning systems, and AI applications — "
-    "from evaluation that matches the real cost of an error, to products people can open and use."
+    "I build statistical models and machine learning systems, then judge them by the decision they support. "
+    "My experience so far is project work: evaluated models, a live Los Angeles access study, and tools people can open."
 )
 SHORT_INTRO = "I build models, measure them honestly, and ship the apps that put them in front of people."
 MARQUEE = [
@@ -32,19 +32,20 @@ TROPHY = (
 PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.14v13.72L19 12z"/></svg>'
 
 SECTIONS = [
-    ("applied", "Applied AI &amp; products", "Deployed apps, product work, and interactive visualization."),
     ("ml", "Machine learning", "Modeling and evaluation on imbalanced, visual, and text data."),
-    ("systems", "Systems &amp; data", "GPU kernels, a from-scratch query engine, and developer tooling."),
     ("research", "Research methods", "Designed experiments and statistical inference."),
+    ("applied", "Applied AI &amp; products", "Deployed apps, product work, and interactive visualization."),
+    ("systems", "Systems &amp; data", "GPU kernels, a from-scratch query engine, and developer tooling."),
     ("coursework", "Coursework", "Graduate and undergraduate course projects, each with its own repository."),
 ]
+FEATURED_SLUGS = ["aps-failure", "la-walk-access", "jute-pest", "learning-paradigms"]
+SHIPPED_SLUGS = ["hangout", "scout", "pdf-chat"]
 
 PROJECTS = [
     # ------------------------------------------------------------ applied
     {
         "slug": "scout",
         "section": "applied",
-        "featured": True,
         "org": "3-person team",
         "title": "Scout",
         "roles": "Product Lead · React · React Native · FastAPI",
@@ -147,7 +148,6 @@ PROJECTS = [
     {
         "slug": "hangout",
         "section": "applied",
-        "featured": True,
         "org": "Independent product",
         "title": "Hangout",
         "roles": "Designer &amp; Engineer · Expo · Cloudflare Workers",
@@ -321,6 +321,7 @@ PROJECTS = [
     {
         "slug": "jute-pest",
         "section": "ml",
+        "featured": True,
         "org": "Computer vision",
         "title": "Jute Pest Classification",
         "roles": "TensorFlow · Keras · Transfer learning",
@@ -399,6 +400,7 @@ PROJECTS = [
     {
         "slug": "learning-paradigms",
         "section": "ml",
+        "featured": True,
         "org": "Machine learning",
         "title": "Supervised to Active Learning",
         "roles": "scikit-learn · SVM · Clustering",
@@ -686,31 +688,32 @@ EDUCATION = [
     ("University of California, Santa Barbara", "B.S. Statistics and Data Science", "Sep 2021 – Jun 2025"),
 ]
 AWARDS = [
-    ("SBHacks XI", "Best Overall Hack", "My Meowcho", "Led front-end development of a Chrome extension that gamifies productivity with animated cats. 4-person team, 60+ teams competing.", "Legendary"),
-    ("Google", "Data Analytics", "Professional Certificate", "Coursera, authorized by Google · 2025.", "Rare"),
-    ("Google", "Business Intelligence", "Professional Certificate", "Coursera, authorized by Google · 2025.", "Rare"),
+    ("SBHacks XI", "Best Overall Hack", "My Meowcho", "Led front-end development of a Chrome extension that gamifies productivity with animated cats. 4-person team, 60+ teams competing.", "Award"),
+    ("Google", "Data Analytics", "Professional Certificate", "Coursera, authorized by Google · 2025.", "Certificate"),
+    ("Google", "Business Intelligence", "Professional Certificate", "Coursera, authorized by Google · 2025.", "Certificate"),
 ]
 PLAYER_STATS = [
-    ("Class", "Data science · ML · AI"),
-    ("Guild", "USC · M.S. Applied Data Science"),
+    ("Focus", "Data science · ML · AI"),
+    ("Program", "USC · M.S. Applied Data Science"),
     ("GPA", "4.0"),
     ("Base", "Los Angeles · open to relocation"),
-    ("Status", "★ Open to roles, mid-2027"),
+    ("Status", "Seeking 2027 new-grad roles"),
 ]
 SKILLS = [
     ("Languages", ["Python", "R", "SQL", "C", "C++", "CUDA", "JavaScript", "TypeScript", "HTML/CSS", "MATLAB", "LaTeX"]),
     ("Machine learning", ["scikit-learn", "XGBoost", "TensorFlow / Keras", "Transfer learning", "SMOTE", "PCA", "Clustering", "SVM", "Time series"]),
     ("AI engineering", ["RAG", "LangChain", "FAISS", "ChromaDB", "OpenAI API", "llama.cpp", "vLLM", "sentence-transformers", "MCP"]),
     ("Statistics", ["Regression", "Experimental design", "ANOVA", "Tukey HSD", "Power analysis", "Monte Carlo", "EDA", "Feature engineering"]),
-    ("Data &amp; backend", ["Pandas", "NumPy", "MySQL", "MongoDB", "Spark", "Hadoop", "FastAPI", "Streamlit", "Selenium", "BeautifulSoup", "Tesseract OCR"]),
+    ("Data &amp; backend", ["Pandas", "NumPy", "MySQL", "MongoDB", "FastAPI", "Streamlit", "Selenium", "BeautifulSoup", "Tesseract OCR"]),
     ("Apps &amp; tools", ["React", "React Native", "Expo", "deck.gl", "Cloudflare Workers", "Git", "Linux", "Jupyter", "cuBLAS", "NVCC"]),
 ]
 EXPERIENCE = [
+    ("APS Failure Prediction", "Modeling and evaluation", "Cut missed truck failures from 106 to 66 on a 1.67% positive-rate dataset, with SMOTE kept inside the training folds.", "projects/aps-failure.html"),
+    ("Beyond the Nearest Store", "Paper lead · 3-person team", "Mapped supermarket versus convenience-store walk access for 2,669 LA block groups, and wrote the project paper.", "projects/la-walk-access.html"),
+    ("Jute Pest Classification", "Model comparison", "Benchmarked five ImageNet CNNs on 17 pest species; DenseNet201 reached 96.6% test accuracy.", "projects/jute-pest.html"),
+    ("Supervised to Active Learning", "Experiment design", "Measured label efficiency over 30 Monte Carlo runs; self-training with half the labels reached 96.2% versus 96.7% fully supervised.", "projects/learning-paradigms.html"),
+    ("Paper Airplane Experiment", "Design and analysis", "Ran a randomized complete block experiment in R, with power analysis, ANOVA, and Tukey HSD.", "projects/paper-airplane.html"),
     ("SBHacks XI", "Hackathon winner", "Front-end lead on My Meowcho, a Chrome extension built with a 4-person team. Best Overall Hack out of 60+ teams.", None),
-    ("Scout", "Product Lead · 3-person team", "Led product and UX; built the React web app, the React Native Android app, and the scope-alert interface.", "projects/scout.html"),
-    ("USC · DSCI 554", "Paper lead · 3-person team", "Wrote the full paper for Beyond the Nearest Store and scaffolded the deck.gl dashboard.", "projects/la-walk-access.html"),
-    ("PDF Chat", "Core developer · 3-person team", "Wrote the retrieval application behind the team’s document chatbot, online and fully offline.", "projects/pdf-chat.html"),
-    ("USC · DSCI 560", "Team labs · 3-person team", "Built data collection for a career chatbot and the Reddit clustering pipeline with the same team.", "projects/reddit.html"),
 ]
 TERMS = [
     ("Fall 2026", [("DSCI 553", "Foundations and Applications of Data Mining", "A"), ("DSCI 554", "Data Visualization", "A")]),
@@ -749,7 +752,7 @@ def header(p: str, current: str) -> str:
       {nav("projects.html", "Projects", "work")}
       {nav("about.html", "About", "about")}
       <a href="#contact">Contact</a>
-      <a class="nav-pill" href="{p}about.html#documents">Résumé</a>
+      <a class="nav-pill" href="{p}Angela_Kang_DS_Resume.pdf">Résumé</a>
     </nav>
   </div>
 </header>"""
@@ -759,9 +762,9 @@ def contact(p: str) -> str:
     docs = "".join(f'\n      <a class="btn" href="{p}{href}">{label}</a>' for label, href in DOCUMENTS[:2])
     return f"""<section class="contact" id="contact">
   <div class="wrap">
-    <p class="pixel-tag">► Player 2, press start</p>
+    <p class="pixel-tag">New-grad 2027</p>
     <h2 class="contact__title">Hiring for data, ML, or AI?<br>Let’s talk.</h2>
-    <p class="contact__lede">I’m looking for full-time data science, machine learning, and AI engineering roles from mid-2027. Based in Los Angeles and open to relocation.</p>
+    <p class="contact__lede">I’m seeking new-grad data science, machine learning, and AI roles for 2027, and I can interview now. Based in Los Angeles and open to relocation.</p>
     <a class="contact__email" href="mailto:{EMAIL}">{EMAIL}</a>
     <div class="contact__links">
       <a class="btn" href="{LINKEDIN}"{ext(LINKEDIN)}>LinkedIn</a>
@@ -899,12 +902,12 @@ def bio(p: str = "") -> str:
     return f"""<div class="bio">
       <div class="bio__photo-wrap">
         <div class="bio__photo">{inner}</div>
-        <span class="bio__badge" aria-hidden="true">Player 1</span>
+        <span class="bio__badge" aria-hidden="true">USC MS</span>
       </div>
       <div class="bio__text">
         <h3 class="bio__name">{NAME}</h3>
         <p class="bio__role">{ROLE}</p>
-        <p class="bio__intro">I’m a master’s student in Applied Data Science at USC (GPA 4.0), after a B.S. in Statistics and Data Science at UC Santa Barbara. I work across the whole path from data to product: statistical modeling and evaluation, machine learning on imbalanced, visual, and text data, retrieval-augmented LLM apps, and the interfaces that put them in front of people.</p>
+        <p class="bio__intro">I’m a master’s student in Applied Data Science at USC (GPA 4.0), after a B.S. in Statistics and Data Science at UC Santa Barbara. My experience so far is project work: statistical modeling and evaluation, machine learning on imbalanced, visual, and text data, and the interfaces that put those results in front of people.</p>
         <p class="bio__aside">I also like making things playful — my SBHacks-winning project was a Chrome extension that gamifies productivity with animated cats.</p>
       </div>
     </div>
@@ -917,7 +920,7 @@ def credentials(p: str = "") -> str:
         for school, degree, period in EDUCATION
     )
     awards = "".join(
-        f'<li class="award award--{rarity.lower()}">{TROPHY}<span class="award__text"><span class="award__rarity">★ {rarity}</span><strong>{event}</strong> <span class="award__standing">{standing}</span> <span class="award__project">{project}</span><span class="award__detail">{detail}</span></span></li>'
+        f'<li class="award award--{"legendary" if rarity == "Award" else "rare"}">{TROPHY}<span class="award__text"><span class="award__rarity">{rarity}</span><strong>{event}</strong> <span class="award__standing">{standing}</span> <span class="award__project">{project}</span><span class="award__detail">{detail}</span></span></li>'
         for event, standing, project, detail, rarity in AWARDS
     )
     return f"""<div class="credentials">
@@ -926,7 +929,7 @@ def credentials(p: str = "") -> str:
         <ul class="credentials__list">{edu}</ul>
       </div>
       <div>
-        <p class="label">Achievements unlocked</p>
+        <p class="label">Awards</p>
         <ul class="credentials__list">{awards}</ul>
       </div>
     </div>"""
@@ -947,10 +950,11 @@ def tabs(label: str, items: list[tuple[str, str, str]]) -> str:
 
 # -------------------------------------------------------------------- pages
 def write_home():
-    featured = [p for p in PROJECTS if p.get("featured")]
+    featured = [next(p for p in PROJECTS if p["slug"] == slug) for slug in FEATURED_SLUGS]
+    shipped = [next(p for p in PROJECTS if p["slug"] == slug) for slug in SHIPPED_SLUGS]
     quick = [
-        ("projects.html", "Projects", f"All {len(ALL)} projects, searchable and filterable"),
-        ("Angela_Kang_DS_Resume.pdf", "Data science résumé", "PDF · statistics and modeling"),
+        ("Angela_Kang_DS_Resume.pdf", "Data science résumé", "PDF · statistics, modeling, evaluation"),
+        ("projects.html", "Selected projects", "Evaluated models, a live LA study, and shipped apps"),
         ("Angela_Kang_AI_Resume.pdf", "AI engineer résumé", "PDF · AI apps and systems"),
         ("#contact", "Contact", "Email, LinkedIn, and GitHub"),
     ]
@@ -966,25 +970,45 @@ def write_home():
   <canvas class="stars" data-stars aria-hidden="true"></canvas>
   <div class="cine__stage">
     <div class="wrap">
-      <p class="pixel-tag cine__tag" aria-hidden="true">★ Player 1 · Ready</p>
+      <p class="pixel-tag cine__tag">Seeking 2027 new-grad roles</p>
       <h1 class="cine__name">Angela <span class="cine__accent">Kang</span></h1>
       <p class="cine__role">{ROLE}</p>
       <p class="cine__say">{INTRO}</p>
-      <p class="cine__meta"><span>M.S. Applied Data Science, USC · GPA 4.0</span><span>Los Angeles · open to relocation</span></p>
+      <p class="cine__meta"><span>M.S. Applied Data Science, USC · GPA 4.0</span><span>Los Angeles · open to relocation</span><span>Interviewing now</span></p>
+      <div class="cine__actions">
+        <a class="btn btn--primary" href="Angela_Kang_DS_Resume.pdf">Data science résumé</a>
+        <a class="btn" href="projects.html">See selected work</a>
+      </div>
     </div>
   </div>
 </section>
 <nav class="wrap quick" aria-label="Quick links">
   <ul class="quick__list">{quick_html}</ul>
 </nav>
+<section class="section section--tight" aria-labelledby="proof-heading">
+  <div class="wrap">
+    <h2 class="visually-hidden" id="proof-heading">Selected results</h2>
+    <dl class="proof">
+      <div><dt>Missed truck failures</dt><dd>106 → 66</dd><p>APS model, cost-aware evaluation</p></div>
+      <div><dt>LA supermarket access</dt><dd>60.3%</dd><p>Walk time under 15 minutes</p></div>
+      <div><dt>Jute pest accuracy</dt><dd>96.6%</dd><p>DenseNet201, 17 species</p></div>
+      <div><dt>Half the labels</dt><dd>96.2%</dd><p>Self-training vs 96.7% supervised</p></div>
+    </dl>
+  </div>
+</section>
 <section class="section section--tight" aria-labelledby="featured-heading">
   <div class="wrap">
     <div class="section__head">
-      <h2 class="section__title" id="featured-heading"><span class="lvl" aria-hidden="true">Lvl 01</span>Featured projects</h2>
+      <h2 class="section__title" id="featured-heading">Selected work</h2>
       <a class="arrow-link" href="projects.html">See all {len(ALL)} projects <span aria-hidden="true">→</span></a>
     </div>
+    <p class="section__intro">These four projects are the fastest way to see how I frame a question, choose a metric, and report a result.</p>
     <div class="tile-grid tile-grid--two">
 {chr(10).join(tile(p) for p in featured)}
+    </div>
+    <div class="browse">
+      <p class="browse__label">Also shipped</p>
+      <ul class="browse__list">{"".join(f'<li><a href="projects/{p["slug"]}.html">{p["title"]}</a></li>' for p in shipped)}</ul>
     </div>
     <div class="browse">
       <p class="browse__label">Browse by topic</p>
@@ -995,8 +1019,8 @@ def write_home():
 <section class="section section--tight" aria-labelledby="about-heading">
   <div class="wrap">
     <div class="section__head">
-      <h2 class="section__title" id="about-heading"><span class="lvl" aria-hidden="true">Lvl 02</span>About me</h2>
-      <a class="arrow-link" href="about.html">Education, skills &amp; achievements <span aria-hidden="true">→</span></a>
+      <h2 class="section__title" id="about-heading">About me</h2>
+      <a class="arrow-link" href="about.html">Education, skills &amp; selected work <span aria-hidden="true">→</span></a>
     </div>
     {bio()}
   </div>
@@ -1026,7 +1050,7 @@ def write_projects():
     body = f"""<section class="hero hero--tight">
   <div class="wrap">
     <h1 class="hero__name">Projects</h1>
-    <p class="hero__intro">{len(ALL)} projects in applied AI, machine learning, systems, and research. Each project page explains what I built, how it was evaluated, and the results.</p>
+    <p class="hero__intro">Start with the evaluated studies. Each project page explains what I built, how it was measured, and the result. Coursework is listed after the selected work.</p>
   </div>
 </section>
 <section class="section section--tight" aria-labelledby="all-projects-heading">
@@ -1076,7 +1100,7 @@ def write_about():
       <div class="about-grid__lead">
         <p>The through line in my work is careful evaluation: a model, a pipeline, or a product should be judged by the decision it is meant to support.</p>
         <p>That is why the truck-failure model is scored on missed failures rather than accuracy, why the LA dashboard separates supermarkets from corner stores, and why the label-efficiency study measures what each label is worth.</p>
-        <p>I also like building the thing people actually touch. Hangout and AI Group Chat are live apps, and Scout’s team repository and screenshots are public.</p>
+        <p>I also like building the thing people actually touch. Hangout is a live booking app, and Scout’s team repository and screenshots are public.</p>
       </div>
       <div>
         <h3 class="label">Focus areas</h3>
@@ -1275,9 +1299,9 @@ def write_legacy_redirects():
 def write_extras():
     body = """<section class="wrap error-page">
   <p class="label">Error 404</p>
-  <h1 class="error-page__title">Game over</h1>
-  <p>That page has moved or never existed. Continue?</p>
-  <div class="btn-row"><a class="btn btn--primary" href="/index.html">► Yes, go home</a><a class="btn" href="/projects.html">All projects</a></div>
+  <h1 class="error-page__title">Page not found</h1>
+  <p>That page has moved or never existed.</p>
+  <div class="btn-row"><a class="btn btn--primary" href="/index.html">Go home</a><a class="btn" href="/projects.html">All projects</a></div>
 </section>"""
     (ROOT / "404.html").write_text(
         page("404.html", f"Page not found — {NAME}", "Page not found.", "", body, absolute=True),
