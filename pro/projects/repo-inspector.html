@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Repository Inspector — Angela Kang</title>
+  <meta name="description" content="A Git review tool with one pipeline behind a command line and an MCP adapter for coding agents." />
+  <meta name="theme-color" content="#121316" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/site.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="preview-bar">Preview — not published yet</div>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__name">Angela Kang</span>
+      <span class="brand__role">Data Science, Machine Learning &amp; AI</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../projects.html" aria-current="page">Work</a>
+      <a href="../about.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="case-hero">
+  <div class="wrap">
+    <p class="eyebrow">Developer tools</p>
+    <h1>Repository Inspector</h1>
+    <p>A Git review tool with one pipeline behind a command line and an MCP adapter for coding agents.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Investigation and fixes</dd></div><div><dt>Language</dt><dd>TypeScript</dd></div><div><dt>Surfaces</dt><dd>CLI and MCP</dd></div><div><dt>Tests</dt><dd>11</dd></div></dl>
+    <div class="case-media"><div class="plate">
+      <p class="plate__kicker">Developer tools</p>
+      <p class="plate__metric">CLI + MCP</p>
+      <p class="plate__caption">One review result, two interfaces.</p>
+    </div></div>
+  </div>
+</section>
+<section class="case-body">
+  <div class="wrap">
+    <h2>Overview</h2>
+    <p>The tool inspects changes in a local Git repository, runs optional validation commands, and writes a Markdown or JSON report.</p>
+    <h2>My contributions</h2>
+    <h3>Correctness and safety</h3><ul><li>Fixed an MCP path field that was always undefined, and normalized the tool inputs.</li><li>Stopped validation from running through a shell, parsed Git renames, and stopped assuming the default branch is main.</li><li>Made Markdown and JSON output follow the requested format, and grew the tests from 1 to 11.</li></ul>
+    <h2>Results</h2>
+    <ul><li>The CLI and the MCP adapter share one review pipeline, so both surfaces return the same result.</li></ul>
+    <div class="link-row"><a class="btn" href="https://github.com/angelaykang/repo-inspector-assessment">GitHub</a><a class="btn" href="../projects.html">All work</a></div>
+  </div>
+</section>
+</main>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Open to data science, machine learning, and AI roles.</h2>
+    <a class="contact__mail" href="mailto:angelakang02@gmail.com">angelakang02@gmail.com</a>
+    <div class="contact__links">
+      <a href="../Angela_Kang_DS_Resume.pdf">Data science resume</a>
+      <a href="../Angela_Kang_AI_Resume.pdf">AI engineer resume</a>
+      <a href="../Angela_Kang_Transcript.pdf">Transcript</a>
+      <a href="https://github.com/angelaykang">GitHub</a>
+      <a href="https://linkedin.com/in/angelaykang">LinkedIn</a>
+      <a href="tel:+17073447116">+1 (707) 344-7116</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Angela Kang</span>
+    <span>Los Angeles · Open to relocation</span>
+  </div>
+</footer>
+</body>
+</html>

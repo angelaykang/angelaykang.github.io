@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scout — Angela Kang</title>
+  <meta name="description" content="A web and Android platform that flags client requests that fall outside a freelancer’s contract." />
+  <meta name="theme-color" content="#121316" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/site.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="preview-bar">Preview — not published yet</div>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__name">Angela Kang</span>
+      <span class="brand__role">Data Science, Machine Learning &amp; AI</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../projects.html" aria-current="page">Work</a>
+      <a href="../about.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="case-hero">
+  <div class="wrap">
+    <p class="eyebrow">Product lead · 3-person team</p>
+    <h1>Scout</h1>
+    <p>A web and Android platform that flags client requests that fall outside a freelancer’s contract.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Product lead</dd></div><div><dt>Team</dt><dd>3 people</dd></div><div><dt>Stack</dt><dd>React, React Native, FastAPI</dd></div><div><dt>Model</dt><dd>GPT-4o-mini + ChromaDB</dd></div></dl>
+    <div class="case-media"><div class="plate">
+      <p class="plate__kicker">Product lead · 3-person team</p>
+      <p class="plate__metric">Scope creep</p>
+      <p class="plate__caption">Caught in the chat, while the work is still happening.</p>
+    </div></div>
+  </div>
+</section>
+<section class="case-body">
+  <div class="wrap">
+    <h2>Overview</h2>
+    <p>Freelancers lose money when clients add extra work in chat. Scout watches those messages and flags requests that fall outside the signed scope.</p>
+    <h2>My contributions</h2>
+    <h3>Product and interface</h3><ul><li>Served as product lead and designed the UX and high-fidelity mockups for the main screens.</li><li>Built the React (Vite) web app and the React Native Android app: real-time WebSocket chat, a project dashboard, and conversational onboarding.</li></ul><h3>Scope Guardian</h3><ul><li>Built the alert and change-order UI on top of the team’s RAG pipeline.</li><li>For each message, the pipeline pulls the 3 most relevant contract clauses and asks GPT-4o-mini whether the request is out of scope.</li></ul>
+    <h2>Results</h2>
+    <ul><li>A working web and Android flow from onboarding through chat, with scope alerts tied to the contract.</li></ul>
+    <div class="link-row"><a class="btn" href="../projects.html">All work</a></div>
+  </div>
+</section>
+</main>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Open to data science, machine learning, and AI roles.</h2>
+    <a class="contact__mail" href="mailto:angelakang02@gmail.com">angelakang02@gmail.com</a>
+    <div class="contact__links">
+      <a href="../Angela_Kang_DS_Resume.pdf">Data science resume</a>
+      <a href="../Angela_Kang_AI_Resume.pdf">AI engineer resume</a>
+      <a href="../Angela_Kang_Transcript.pdf">Transcript</a>
+      <a href="https://github.com/angelaykang">GitHub</a>
+      <a href="https://linkedin.com/in/angelaykang">LinkedIn</a>
+      <a href="tel:+17073447116">+1 (707) 344-7116</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Angela Kang</span>
+    <span>Los Angeles · Open to relocation</span>
+  </div>
+</footer>
+</body>
+</html>

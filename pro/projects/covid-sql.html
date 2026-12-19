@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>COVID Custom SQL Engine — Angela Kang</title>
+  <meta name="description" content="Core database operations built from scratch, then run on a 350,000-row COVID dataset." />
+  <meta name="theme-color" content="#121316" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/site.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="preview-bar">Preview — not published yet</div>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__name">Angela Kang</span>
+      <span class="brand__role">Data Science, Machine Learning &amp; AI</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../projects.html" aria-current="page">Work</a>
+      <a href="../about.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="case-hero">
+  <div class="wrap">
+    <p class="eyebrow">Data systems</p>
+    <h1>COVID Custom SQL Engine</h1>
+    <p>Core database operations built from scratch, then run on a 350,000-row COVID dataset.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Engine and dashboard</dd></div><div><dt>Operations</dt><dd>Filter, project, group, join</dd></div><div><dt>Data</dt><dd>350,000 rows, 92 MB</dd></div><div><dt>Deploy</dt><dd>Streamlit</dd></div></dl>
+    <div class="case-media"><div class="plate">
+      <p class="plate__kicker">Data systems</p>
+      <p class="plate__metric">350K rows</p>
+      <p class="plate__caption">Filter, group, and join on a custom column store.</p>
+    </div></div>
+  </div>
+</section>
+<section class="case-body">
+  <div class="wrap">
+    <h2>Overview</h2>
+    <p>The engine implements a CSV parser, filter, projection, group-by, and hash join on a custom column store, to show how those operations work.</p>
+    <h2>My contributions</h2>
+    <h3>Engine</h3><ul><li>Built the operations in Python without pandas or a SQL engine.</li><li>Ran them on COVID data joined with country metadata and deployed a dashboard of cases, deaths, and vaccination trends.</li></ul>
+    <h2>Results</h2>
+    <ul><li>The dashboard is deployed and queries the custom engine.</li></ul>
+    <div class="link-row"><a class="btn" href="https://covid-custom-sql-engine.streamlit.app/">Live demo</a><a class="btn" href="https://github.com/angelaykang/covid-custom-sql-engine">GitHub</a><a class="btn" href="../projects.html">All work</a></div>
+  </div>
+</section>
+</main>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Open to data science, machine learning, and AI roles.</h2>
+    <a class="contact__mail" href="mailto:angelakang02@gmail.com">angelakang02@gmail.com</a>
+    <div class="contact__links">
+      <a href="../Angela_Kang_DS_Resume.pdf">Data science resume</a>
+      <a href="../Angela_Kang_AI_Resume.pdf">AI engineer resume</a>
+      <a href="../Angela_Kang_Transcript.pdf">Transcript</a>
+      <a href="https://github.com/angelaykang">GitHub</a>
+      <a href="https://linkedin.com/in/angelaykang">LinkedIn</a>
+      <a href="tel:+17073447116">+1 (707) 344-7116</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Angela Kang</span>
+    <span>Los Angeles · Open to relocation</span>
+  </div>
+</footer>
+</body>
+</html>
