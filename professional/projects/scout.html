@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scout — Angela Kang</title>
+  <meta name="description" content="A web and Android platform that catches client requests that fall outside a freelancer’s contract, while the conversation is still happening.">
+  <link rel="canonical" href="https://angelaykang.github.io/professional/projects/scout.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Scout — Angela Kang">
+  <meta property="og:description" content="A web and Android platform that catches client requests that fall outside a freelancer’s contract, while the conversation is still happening.">
+  <meta property="og:url" content="https://angelaykang.github.io/professional/projects/scout.html">
+  <meta property="og:image" content="https://angelaykang.github.io/professional/assets/la-walk-live.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#141416">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=1797718975">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__name">Angela Kang</span>
+      <span class="brand__role">Data Science, Machine Learning &amp; AI</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../projects.html" aria-current="page">Work</a>
+      <a href="../about.html">About</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-pill" href="../about.html#documents">Résumé</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap breadcrumb"><a href="../projects.html#applied">← All work</a></div>
+<section class="wrap project-head">
+  <span class="project-head__eyebrow">Applied AI &amp; products · 3-person team</span>
+  <h1 class="project-head__title">Scout</h1>
+  <p class="project-head__subtitle">A web and Android platform that catches client requests that fall outside a freelancer’s contract, while the conversation is still happening.</p>
+  <ul class="chips project-head__stack" aria-label="Tools"><li>React (Vite)</li><li>React Native</li><li>FastAPI</li><li>WebSocket</li><li>ChromaDB</li><li>GPT-4o-mini</li></ul>
+</section>
+<div class="wrap"><dl class="spec"><div><dt>Role</dt><dd>Product Lead</dd></div><div><dt>Team</dt><dd>3 people</dd></div><div><dt>Platforms</dt><dd>Web, Android</dd></div><div><dt>Model</dt><dd>GPT-4o-mini</dd></div><div><dt>Retrieval</dt><dd>ChromaDB</dd></div></dl></div>
+<div class="wrap"><div class="project-cover"><div class="stat"><p class="stat__kicker">Scope Guardian</p><p class="stat__value">Scope creep</p><p class="stat__caption">Flagged in the chat, before the extra work is done.</p></div></div></div>
+<section class="wrap section" style="padding-block:clamp(2.5rem,5vw,3.5rem)">
+  <h2 class="label" style="margin-bottom:1rem">Overview</h2>
+  <div class="prose"><p>Freelancers lose money to scope creep: a client slips an extra request into the chat, and the freelancer does it before anyone checks the contract.</p><p>Scout watches the project conversation and, for each message, checks it against the signed scope. When a request falls outside it, the freelancer gets an alert and a change order instead of unpaid work.</p></div>
+</section>
+<section class="wrap" aria-labelledby="contrib-heading">
+  <div class="section__head" style="margin-bottom:0">
+    <h2 class="section__title" id="contrib-heading">My contributions</h2>
+    <p class="section__note">Product Lead · Front end · UX</p>
+  </div>
+<section class="block">
+  <div class="block__head">
+    <span class="block__index" aria-hidden="true">01</span>
+    <h3 class="block__title">Product &amp; UX</h3>
+    <p class="block__subtitle">Main screens, end to end</p>
+  </div>
+  <div class="block__body"><ul class="bullets"><li>Led the product as Product Lead on a 3-person team, deciding what the first version had to do.</li><li>Designed the UX and the high-fidelity mockups for all major screens.</li></ul></div>
+</section>
+<section class="block">
+  <div class="block__head">
+    <span class="block__index" aria-hidden="true">02</span>
+    <h3 class="block__title">Web and Android apps</h3>
+  </div>
+  <div class="block__body"><ul class="bullets"><li>Built the React (Vite) web app and the React Native Android app.</li><li>Implemented real-time WebSocket chat, the project dashboard, and conversational onboarding.</li></ul></div>
+</section>
+<section class="block">
+  <div class="block__head">
+    <span class="block__index" aria-hidden="true">03</span>
+    <h3 class="block__title">Scope Guardian</h3>
+    <p class="block__subtitle">Alert and change-order interface</p>
+  </div>
+  <div class="block__body"><p>Built the alert and change-order UI on top of the team’s retrieval pipeline. Each message goes through the same short chain:</p></div>
+  <div class="block__wide"><div class="flow"><ol class="flow__steps"><li class="flow__step"><span class="flow__index">01</span><h4 class="flow__title">Message</h4><p class="flow__text">A client message arrives in the project chat.</p></li><li class="flow__step"><span class="flow__index">02</span><h4 class="flow__title">Retrieve</h4><p class="flow__text">The 3 most relevant contract clauses are pulled from ChromaDB.</p></li><li class="flow__step"><span class="flow__index">03</span><h4 class="flow__title">Judge</h4><p class="flow__text">GPT-4o-mini decides whether the request is out of scope.</p></li><li class="flow__step"><span class="flow__index">04</span><h4 class="flow__title">Act</h4><p class="flow__text">The freelancer sees an alert and can raise a change order.</p></li></ol></div></div>
+</section>
+</section>
+<section class="wrap section" style="padding-block:clamp(2.5rem,5vw,4rem) 0">
+  <div class="section__head"><h2 class="section__title">Results</h2></div>
+  <div class="highlights highlights--page"><ul class="highlights__list"><li class="highlight"><span class="highlight__text">A working web and Android flow, from onboarding through chat to scope alerts tied to the contract</span><span class="highlight__cat">Product</span></li></ul></div>
+</section>
+<nav class="wrap pager" aria-label="More projects">
+  <a class="pager__next" href="la-walk-access.html"><span class="label">Next</span><strong>Beyond the Nearest Store</strong></a>
+</nav>
+</main>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="label">Contact</p>
+    <h2 class="contact__title">Hiring for data, ML, or AI?<br>Let’s talk.</h2>
+    <p class="contact__lede">I’m looking for full-time data science, machine learning, and AI engineering roles from mid-2027. Based in Los Angeles and open to relocation.</p>
+    <a class="contact__email" href="mailto:angelakang02@gmail.com">angelakang02@gmail.com</a>
+    <div class="contact__links">
+      <a class="btn" href="https://www.linkedin.com/in/angelaykang/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn" href="https://github.com/angelaykang" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn" href="../Angela_Kang_DS_Resume.pdf">Data science résumé</a>
+      <a class="btn" href="../Angela_Kang_AI_Resume.pdf">AI engineer résumé</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Angela Kang · Los Angeles</span>
+    <span><a href="mailto:angelakang02@gmail.com">angelakang02@gmail.com</a> · <a href="tel:+17073447116">+1 (707) 344-7116</a> · <a href="../../gamified/index.html">Gamified version</a></span>
+  </div>
+</footer>
+<script src="../js/site.js?v=1797718975" defer></script>
+</body>
+</html>

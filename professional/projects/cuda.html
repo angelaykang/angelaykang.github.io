@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CUDA Matrix Multiply &amp; Convolution — Angela Kang</title>
+  <meta name="description" content="Matrix multiply written four ways, plus 2D image convolution, with the kernels callable from Python.">
+  <link rel="canonical" href="https://angelaykang.github.io/professional/projects/cuda.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CUDA Matrix Multiply &amp; Convolution — Angela Kang">
+  <meta property="og:description" content="Matrix multiply written four ways, plus 2D image convolution, with the kernels callable from Python.">
+  <meta property="og:url" content="https://angelaykang.github.io/professional/projects/cuda.html">
+  <meta property="og:image" content="https://angelaykang.github.io/professional/assets/la-walk-live.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#141416">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=1797718975">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__name">Angela Kang</span>
+      <span class="brand__role">Data Science, Machine Learning &amp; AI</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../projects.html" aria-current="page">Work</a>
+      <a href="../about.html">About</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-pill" href="../about.html#documents">Résumé</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap breadcrumb"><a href="../projects.html#systems">← All work</a></div>
+<section class="wrap project-head">
+  <span class="project-head__eyebrow">Systems &amp; data · GPU computing</span>
+  <h1 class="project-head__title">CUDA Matrix Multiply &amp; Convolution</h1>
+  <p class="project-head__subtitle">Matrix multiply written four ways, plus 2D image convolution, with the kernels callable from Python.</p>
+  <ul class="chips project-head__stack" aria-label="Tools"><li>C</li><li>CUDA</li><li>cuBLAS</li><li>NVCC</li><li>Python</li><li>NumPy</li><li>ctypes</li></ul>
+  <div class="btn-row"><a class="btn btn--primary" href="https://github.com/angelaykang/cuda-matrix-convolution" target="_blank" rel="noopener noreferrer">GitHub <span class="ext" aria-hidden="true">↗</span></a></div>
+</section>
+<div class="wrap"><dl class="spec"><div><dt>Role</dt><dd>Kernels and bindings</dd></div><div><dt>Hardware</dt><dd>NVIDIA RTX 3060</dd></div><div><dt>Variants</dt><dd>CPU, naive, tiled, cuBLAS</dd></div><div><dt>Interface</dt><dd>Shared library + ctypes</dd></div></dl></div>
+<div class="wrap"><div class="project-cover"><div class="stat"><p class="stat__kicker">2048 × 2048 multiply · RTX 3060</p><p class="stat__value">19.5 ms</p><p class="stat__caption">Shared-memory tiled kernel, versus 58 s on one CPU thread.</p></div></div></div>
+<section class="wrap section" style="padding-block:clamp(2.5rem,5vw,3.5rem)">
+  <h2 class="label" style="margin-bottom:1rem">Overview</h2>
+  <div class="prose"><p>The project measures how GPU memory strategy changes speed, then exposes the kernels to ordinary Python and NumPy code.</p></div>
+</section>
+<section class="wrap" aria-labelledby="contrib-heading">
+  <div class="section__head" style="margin-bottom:0">
+    <h2 class="section__title" id="contrib-heading">My contributions</h2>
+    <p class="section__note">Kernels · Benchmarks · Bindings</p>
+  </div>
+<section class="block">
+  <div class="block__head">
+    <span class="block__index" aria-hidden="true">01</span>
+    <h3 class="block__title">Matrix multiply, four ways</h3>
+  </div>
+  <div class="block__wide"><div class="flow"><ol class="flow__steps"><li class="flow__step"><span class="flow__index">01</span><h4 class="flow__title">CPU</h4><p class="flow__text">Single-threaded C baseline.</p></li><li class="flow__step"><span class="flow__index">02</span><h4 class="flow__title">Naive CUDA</h4><p class="flow__text">One thread per output element, global memory only.</p></li><li class="flow__step"><span class="flow__index">03</span><h4 class="flow__title">Tiled CUDA</h4><p class="flow__text">Shared-memory tiles cut global-memory reads.</p></li><li class="flow__step"><span class="flow__index">04</span><h4 class="flow__title">cuBLAS</h4><p class="flow__text">The vendor library as the ceiling.</p></li></ol></div></div>
+</section>
+<section class="block">
+  <div class="block__head">
+    <span class="block__index" aria-hidden="true">02</span>
+    <h3 class="block__title">Convolution and Python bindings</h3>
+  </div>
+  <div class="block__body"><ul class="bullets"><li>Wrote 2D image convolution on CPU and GPU with Sobel, Gaussian, sharpen, and Laplacian filters on PGM test images.</li><li>Compiled the kernels into a shared library and called them from Python with NumPy arrays.</li><li>Benchmarked every variant at 512, 1024, and 2048.</li></ul></div>
+</section>
+</section>
+<section class="wrap section" style="padding-block:clamp(2.5rem,5vw,4rem) 0">
+  <div class="section__head"><h2 class="section__title">Results</h2></div>
+  <div class="highlights highlights--page"><ul class="highlights__list"><li class="highlight"><span class="highlight__text">Tiled kernel: 2048×2048 multiply in 19.5 ms, versus 58 s on one CPU thread</span><span class="highlight__cat">Benchmark</span></li><li class="highlight"><span class="highlight__text">cuBLAS: the same multiply in 2.3 ms</span><span class="highlight__cat">Benchmark</span></li></ul></div>
+</section>
+<section class="wrap section" style="padding-block:clamp(2.5rem,5vw,4rem) 0">
+  <div class="section__head"><h2 class="section__title">Links</h2></div>
+  <div class="btn-row"><a class="btn btn--primary" href="https://github.com/angelaykang/cuda-matrix-convolution" target="_blank" rel="noopener noreferrer">GitHub <span class="ext" aria-hidden="true">↗</span></a></div>
+</section>
+<nav class="wrap pager" aria-label="More projects">
+  <a href="learning-paradigms.html"><span class="label">Previous</span><strong>Supervised to Active Learning</strong></a>
+  <a class="pager__next" href="covid-sql.html"><span class="label">Next</span><strong>COVID Custom SQL Engine</strong></a>
+</nav>
+</main>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="label">Contact</p>
+    <h2 class="contact__title">Hiring for data, ML, or AI?<br>Let’s talk.</h2>
+    <p class="contact__lede">I’m looking for full-time data science, machine learning, and AI engineering roles from mid-2027. Based in Los Angeles and open to relocation.</p>
+    <a class="contact__email" href="mailto:angelakang02@gmail.com">angelakang02@gmail.com</a>
+    <div class="contact__links">
+      <a class="btn" href="https://www.linkedin.com/in/angelaykang/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn" href="https://github.com/angelaykang" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn" href="../Angela_Kang_DS_Resume.pdf">Data science résumé</a>
+      <a class="btn" href="../Angela_Kang_AI_Resume.pdf">AI engineer résumé</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Angela Kang · Los Angeles</span>
+    <span><a href="mailto:angelakang02@gmail.com">angelakang02@gmail.com</a> · <a href="tel:+17073447116">+1 (707) 344-7116</a> · <a href="../../gamified/index.html">Gamified version</a></span>
+  </div>
+</footer>
+<script src="../js/site.js?v=1797718975" defer></script>
+</body>
+</html>
