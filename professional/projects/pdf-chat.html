@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Chat — Angela Kang</title>
+  <meta name="description" content="A document chatbot that answers questions about long technical manuals, with a hosted model or fully offline.">
+  <link rel="canonical" href="https://angelaykang.github.io/professional/projects/pdf-chat.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF Chat — Angela Kang">
+  <meta property="og:description" content="A document chatbot that answers questions about long technical manuals, with a hosted model or fully offline.">
+  <meta property="og:url" content="https://angelaykang.github.io/professional/projects/pdf-chat.html">
+  <meta property="og:image" content="https://angelaykang.github.io/professional/assets/la-walk-live.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#141416">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=1797718975">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__name">Angela Kang</span>
+      <span class="brand__role">Data Science, Machine Learning &amp; AI</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../projects.html" aria-current="page">Work</a>
+      <a href="../about.html">About</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-pill" href="../about.html#documents">Résumé</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap breadcrumb"><a href="../projects.html#ml">← All work</a></div>
+<section class="wrap project-head">
+  <span class="project-head__eyebrow">Machine learning · Applied AI · 3-person team</span>
+  <h1 class="project-head__title">PDF Chat</h1>
+  <p class="project-head__subtitle">A document chatbot that answers questions about long technical manuals, with a hosted model or fully offline.</p>
+  <ul class="chips project-head__stack" aria-label="Tools"><li>LangChain</li><li>FAISS</li><li>PyPDF2</li><li>sentence-transformers</li><li>llama-cpp-python</li><li>OpenAI</li></ul>
+  <div class="btn-row"><a class="btn btn--primary" href="https://github.com/angelaykang/pdf-chat" target="_blank" rel="noopener noreferrer">GitHub <span class="ext" aria-hidden="true">↗</span></a></div>
+</section>
+<div class="wrap"><dl class="spec"><div><dt>Role</dt><dd>Core application</dd></div><div><dt>Team</dt><dd>3 people</dd></div><div><dt>Retrieval</dt><dd>FAISS, top 12 chunks</dd></div><div><dt>Online</dt><dd>OpenAI</dd></div><div><dt>Offline</dt><dd>Qwen 2.5 3B, 4-bit GGUF</dd></div></dl></div>
+<div class="wrap"><div class="project-cover"><div class="stat"><p class="stat__kicker">Retrieval-augmented generation</p><p class="stat__value">Online or offline</p><p class="stat__caption">Answers grounded in the uploaded manuals.</p></div></div></div>
+<section class="wrap section" style="padding-block:clamp(2.5rem,5vw,3.5rem)">
+  <h2 class="label" style="margin-bottom:1rem">Overview</h2>
+  <div class="prose"><p>Long technical manuals are hard to search. The app reads the PDFs once, indexes them, and answers natural-language questions from the retrieved passages — with an option to run entirely on a laptop with no API costs.</p></div>
+</section>
+<section class="wrap" aria-labelledby="contrib-heading">
+  <div class="section__head" style="margin-bottom:0">
+    <h2 class="section__title" id="contrib-heading">My contributions</h2>
+    <p class="section__note">Core application</p>
+  </div>
+<section class="block">
+  <div class="block__head">
+    <span class="block__index" aria-hidden="true">01</span>
+    <h3 class="block__title">Retrieval pipeline</h3>
+  </div>
+  <div class="block__body"><p>Wrote the core application for the team. Every question runs through the same pipeline:</p></div>
+  <div class="block__wide"><div class="flow"><ol class="flow__steps"><li class="flow__step"><span class="flow__index">01</span><h4 class="flow__title">Extract</h4><p class="flow__text">PyPDF2 pulls text from each PDF.</p></li><li class="flow__step"><span class="flow__index">02</span><h4 class="flow__title">Chunk</h4><p class="flow__text">500-character chunks with 50 characters of overlap.</p></li><li class="flow__step"><span class="flow__index">03</span><h4 class="flow__title">Embed</h4><p class="flow__text">OpenAI or all-MiniLM-L6-v2 vectors, indexed in FAISS.</p></li><li class="flow__step"><span class="flow__index">04</span><h4 class="flow__title">Retrieve</h4><p class="flow__text">The 12 most similar chunks for the question.</p></li><li class="flow__step"><span class="flow__index">05</span><h4 class="flow__title">Answer</h4><p class="flow__text">The model answers from those chunks, with chat memory.</p></li></ol></div></div>
+</section>
+<section class="block">
+  <div class="block__head">
+    <span class="block__index" aria-hidden="true">02</span>
+    <h3 class="block__title">Two swappable backends</h3>
+  </div>
+  <div class="block__body"><ul class="bullets"><li><strong>OpenAI:</strong> OpenAI embeddings and gpt-4o-mini.</li><li><strong>Offline:</strong> sentence-transformers embeddings and Qwen 2.5 3B Instruct (Q4_K_M, about 2 GB) through llama.cpp.</li><li>A <code>--sources</code> flag prints the chunks each answer came from.</li></ul></div>
+</section>
+</section>
+<section class="wrap section" style="padding-block:clamp(2.5rem,5vw,4rem) 0">
+  <div class="section__head"><h2 class="section__title">Results</h2></div>
+  <div class="highlights highlights--page"><ul class="highlights__list"><li class="highlight"><span class="highlight__text">The same retrieval pipeline runs with a hosted model or entirely offline</span><span class="highlight__cat">Design</span></li></ul></div>
+</section>
+<section class="wrap section" style="padding-block:clamp(2.5rem,5vw,4rem) 0">
+  <div class="section__head"><h2 class="section__title">Links</h2></div>
+  <div class="btn-row"><a class="btn btn--primary" href="https://github.com/angelaykang/pdf-chat" target="_blank" rel="noopener noreferrer">GitHub <span class="ext" aria-hidden="true">↗</span></a></div>
+</section>
+<nav class="wrap pager" aria-label="More projects">
+  <a href="aps-failure.html"><span class="label">Previous</span><strong>APS Failure Prediction</strong></a>
+  <a class="pager__next" href="jute-pest.html"><span class="label">Next</span><strong>Jute Pest Classification</strong></a>
+</nav>
+</main>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="label">Contact</p>
+    <h2 class="contact__title">Hiring for data, ML, or AI?<br>Let’s talk.</h2>
+    <p class="contact__lede">I’m looking for full-time data science, machine learning, and AI engineering roles from mid-2027. Based in Los Angeles and open to relocation.</p>
+    <a class="contact__email" href="mailto:angelakang02@gmail.com">angelakang02@gmail.com</a>
+    <div class="contact__links">
+      <a class="btn" href="https://www.linkedin.com/in/angelaykang/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn" href="https://github.com/angelaykang" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn" href="../Angela_Kang_DS_Resume.pdf">Data science résumé</a>
+      <a class="btn" href="../Angela_Kang_AI_Resume.pdf">AI engineer résumé</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Angela Kang · Los Angeles</span>
+    <span><a href="mailto:angelakang02@gmail.com">angelakang02@gmail.com</a> · <a href="tel:+17073447116">+1 (707) 344-7116</a> · <a href="../../gamified/index.html">Gamified version</a></span>
+  </div>
+</footer>
+<script src="../js/site.js?v=1797718975" defer></script>
+</body>
+</html>
