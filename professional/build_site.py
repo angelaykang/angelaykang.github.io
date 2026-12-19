@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate the professional portfolio pages from the project data below."""
 
-from html import escape
+import re
+from html import escape, unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -577,6 +578,7 @@ PROJECTS = [
         "title": "Career Chatbot Data", "roles": "Greenhouse API · RemoteOK · OCR",
         "summary": "Collects pay ranges, job listings, and parsed resumes for a career chatbot.",
         "highlights": ["Three sources: pay, listings, resumes", "pdfplumber, with OCR for scans"],
+        "stack": ["Python", "BeautifulSoup", "Greenhouse API", "pdfplumber", "pytesseract", "Pandas"],
         "spec": [("Role", "Team lab"), ("Team", "Dylan Chen, Angela Kang, Vincent-Daniel Yun"), ("Structured", "Greenhouse Job Board API"), ("Documents", "pdfplumber, pytesseract")],
         "overview": ["The lab gathers the data a career chatbot would need: company pay, listing text, and resume content."],
         "blocks": [{"title": "Collection", "bullets": ["Pulled company pay ranges from the Greenhouse Job Board API.", "Collected RemoteOK listings and parsed PDF resumes, falling back to OCR for scanned files."]}],
@@ -588,6 +590,7 @@ PROJECTS = [
         "title": "CNBC News Scraper", "roles": "Selenium · BeautifulSoup · Ubuntu",
         "summary": "Scrapes CNBC world news on an Ubuntu VM and parses the pages into market and news tables.",
         "highlights": ["Selenium for the live pages", "BeautifulSoup into CSV"],
+        "stack": ["Python", "Selenium", "BeautifulSoup", "Ubuntu"],
         "spec": [("Role", "Collection"), ("Tools", "Selenium, BeautifulSoup"), ("System", "Ubuntu VM"), ("Output", "Market and news CSVs")],
         "overview": ["The lab collects CNBC world news pages and turns the HTML into tables."],
         "blocks": [{"title": "Collection", "bullets": ["Scraped the pages with Selenium on Ubuntu, then parsed the HTML with BeautifulSoup."]}],
@@ -599,6 +602,7 @@ PROJECTS = [
         "title": "Time-Series Activity Classification", "roles": "Python · RFE · Naive Bayes",
         "summary": "Classifies wearable-sensor activities after extracting statistical features from the AReM time series.",
         "highlights": ["Bending vs. rest, and all activities", "RFE, L1 logistic, Naive Bayes"],
+        "stack": ["Python", "scikit-learn", "RFE", "Naive Bayes"],
         "spec": [("Role", "Modeling"), ("Data", "AReM sensor series"), ("Tasks", "Binary and multi-class"), ("Methods", "RFE, logistic regression, Naive Bayes")],
         "overview": ["AReM records activities such as bending, cycling, sitting, and walking as multivariate sensor time series."],
         "blocks": [{"title": "Pipeline", "bullets": ["Extracted statistical features from each series, including mean, spread, and quartiles.", "Compared recursive feature elimination, L1 logistic regression, and Naive Bayes."]}],
@@ -610,6 +614,7 @@ PROJECTS = [
         "title": "Anuran Classification", "roles": "SVM · MFCC · Multi-label",
         "summary": "Classifies frog family, genus, and species from 22 MFCC features on 7,195 call syllables.",
         "highlights": ["4 families, 8 genera, 10 species", "SVM, k-means, SMOTE"],
+        "stack": ["Python", "scikit-learn", "SVM", "SMOTE"],
         "spec": [("Role", "Modeling"), ("Samples", "7,195 syllables"), ("Features", "22 MFCCs"), ("Labels", "Family, genus, species")],
         "overview": ["Multi-class, multi-label classification of anuran calls from acoustic features."],
         "blocks": [{"title": "Models", "bullets": ["Used SVMs with RBF and L1 penalties, plus k-means and SMOTE for the imbalanced labels.", "Evaluated multi-label predictions with exact match and Hamming score."]}],
@@ -621,6 +626,7 @@ PROJECTS = [
         "title": "Medical Diagnosis Trees", "roles": "Decision trees · LASSO · XGBoost",
         "summary": "Readable diagnosis rules from decision trees, plus a regression comparison on community crime data.",
         "highlights": ["Pruned trees, extracted rules", "Ridge, LASSO, PCR, XGBoost"],
+        "stack": ["Python", "scikit-learn", "XGBoost"],
         "spec": [("Role", "Modeling"), ("Diagnosis", "Acute inflammation"), ("Regression", "Communities and Crime"), ("Methods", "Trees, LASSO, Ridge, PCR, XGBoost")],
         "overview": ["One part predicts inflammation and nephritis from symptoms. The other compares regression methods for crime rate."],
         "blocks": [{"title": "Analysis", "bullets": ["Fit decision trees, pruned them, and extracted readable rules.", "Compared linear regression, Ridge, LASSO, principal component regression, and XGBoost."]}],
@@ -633,6 +639,7 @@ PROJECTS = [
         "summary": "Predicts final math grades for 395 students after exploratory analysis and PCA.",
         "highlights": ["UCI Student Performance, math", "Linear, Ridge, Lasso"],
         "cover": "assets/student-pca.png", "cover_alt": "PCA projection of student features colored by final grade", "fit": "contain",
+        "stack": ["Python", "scikit-learn", "PCA"],
         "spec": [("Role", "Modeling"), ("Students", "395"), ("Target", "Final grade (G3)"), ("Methods", "PCA, linear, Ridge, Lasso")],
         "overview": ["Predicts final grade from demographic, social, and academic features."],
         "blocks": [{"title": "Study", "bullets": ["Ran exploratory analysis and PCA, then compared linear, Ridge, and Lasso regression."]}],
@@ -645,6 +652,7 @@ PROJECTS = [
         "summary": "Classifies normal versus abnormal vertebral columns with a KNN implementation written from scratch.",
         "highlights": ["Euclidean to Mahalanobis", "310 patients, 6 features"],
         "cover": "assets/vertebral-pairplot.png", "cover_alt": "Pairwise plots of vertebral column features", "fit": "contain",
+        "stack": ["Python", "NumPy"],
         "spec": [("Role", "Implementation"), ("Patients", "310"), ("Features", "6 biomechanical"), ("Split", "210 train / 100 test")],
         "overview": ["The classifier is written from scratch so distance metrics can be compared directly."],
         "blocks": [{"title": "Implementation", "bullets": ["Implemented KNN, including inverse-distance weighting.", "Compared Euclidean, Manhattan, Chebyshev, Minkowski, and Mahalanobis distance with learning and error curves."]}],
@@ -656,6 +664,7 @@ PROJECTS = [
         "title": "Power Plant Output", "roles": "Regression · KNN",
         "summary": "Predicts hourly energy output of a combined-cycle plant from temperature, vacuum, pressure, and humidity.",
         "highlights": ["9,568 hourly measurements", "Best: KNN, 14.31 test MSE"],
+        "stack": ["Python", "scikit-learn"],
         "spec": [("Role", "Modeling"), ("Rows", "9,568"), ("Years", "2006–2011"), ("Best model", "KNN, k = 4")],
         "overview": ["The plant ran at full load; the target is net hourly electrical energy output."],
         "blocks": [
@@ -679,7 +688,16 @@ EDUCATION = [
     ("University of California, Santa Barbara", "B.S. Statistics and Data Science", "Sep 2021 – Jun 2025"),
 ]
 AWARDS = [
-    ("SBHacks XI", "Best Overall Hack", "My Meowcho", "Led front-end development of a Chrome extension that gamifies productivity with animated cats. 4-person team, 60+ teams competing."),
+    ("SBHacks XI", "Best Overall Hack", "My Meowcho", "Led front-end development of a Chrome extension that gamifies productivity with animated cats. 4-person team, 60+ teams competing.", "Legendary"),
+    ("Google", "Data Analytics", "Professional Certificate", "Coursera, authorized by Google · 2025.", "Rare"),
+    ("Google", "Business Intelligence", "Professional Certificate", "Coursera, authorized by Google · 2025.", "Rare"),
+]
+PLAYER_STATS = [
+    ("Class", "Data science · ML · AI"),
+    ("Guild", "USC · M.S. Applied Data Science"),
+    ("GPA", "4.0"),
+    ("Base", "Los Angeles · open to relocation"),
+    ("Status", "★ Open to roles, mid-2027"),
 ]
 SKILLS = [
     ("Languages", ["Python", "R", "SQL", "C", "C++", "CUDA", "JavaScript", "TypeScript", "HTML/CSS", "MATLAB", "LaTeX"]),
@@ -715,7 +733,6 @@ def ext(url: str) -> str:
 
 
 def strip_tags(text: str) -> str:
-    import re
     return re.sub(r"<[^>]+>", "", text).replace("&amp;", "&")
 
 
@@ -727,11 +744,12 @@ def header(p: str, current: str) -> str:
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="{p}index.html">
+      <span class="brand__p1" aria-hidden="true">P1</span>
       <span class="brand__name">{NAME}</span>
       <span class="brand__role">{ROLE}</span>
     </a>
     <nav class="site-nav" aria-label="Primary">
-      {nav("projects.html", "Work", "work")}
+      {nav("projects.html", "Projects", "work")}
       {nav("about.html", "About", "about")}
       <a href="#contact">Contact</a>
       <a class="nav-pill" href="{p}about.html#documents">Résumé</a>
@@ -744,7 +762,7 @@ def contact(p: str) -> str:
     docs = "".join(f'\n      <a class="btn" href="{p}{href}">{label}</a>' for label, href in DOCUMENTS[:2])
     return f"""<section class="contact" id="contact">
   <div class="wrap">
-    <p class="label">Contact</p>
+    <p class="pixel-tag">► Player 2, press start</p>
     <h2 class="contact__title">Hiring for data, ML, or AI?<br>Let’s talk.</h2>
     <p class="contact__lede">I’m looking for full-time data science, machine learning, and AI engineering roles from mid-2027. Based in Los Angeles and open to relocation.</p>
     <a class="contact__email" href="mailto:{EMAIL}">{EMAIL}</a>
@@ -756,10 +774,16 @@ def contact(p: str) -> str:
 </section>
 <footer class="site-footer">
   <div class="wrap">
-    <span>© 2026 {NAME} · Los Angeles</span>
-    <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{PHONE[1]}">{PHONE[0]}</a> · <a href="{p}../gamified/index.html">Gamified version</a></span>
+    <span>© 2026 {NAME} · Built with ♥ and lots of Python</span>
+    <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{PHONE[1]}">{PHONE[0]}</a></span>
+    <span class="site-footer__secret">psst… ↑ ↑ ↓ ↓ ← → ← → B A</span>
   </div>
-</footer>"""
+</footer>
+<div class="toast" role="status" aria-live="polite" hidden>
+  <p class="toast__kicker">★ Achievement unlocked</p>
+  <p class="toast__title">Secret level found</p>
+  <p class="toast__text">Arcade mode is on. Enter the code again to turn it off.</p>
+</div>"""
 
 
 def page(path: str, title: str, description: str, current: str, body: str, image: str = "assets/la-walk-live.jpg") -> str:
@@ -782,10 +806,11 @@ def page(path: str, title: str, description: str, current: str, body: str, image
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{SITE_URL}{image}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#141416">
+  <meta name="theme-color" content="#0e0a14">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Press+Start+2P&display=swap">
   <link rel="stylesheet" href="{p}css/site.css?v={VERSION}">
 </head>
 <body>
@@ -821,33 +846,46 @@ def stat_block(stat) -> str:
     return f'<div class="stat"><p class="stat__kicker">{kicker}</p><p class="stat__value">{value}</p><p class="stat__caption">{caption}</p></div>'
 
 
-def card(project: dict, index: int, p: str = "", feature: bool = False, compact: bool = False) -> str:
+def tags(project: dict, limit: int = 4) -> list[str]:
+    return [t.strip() for t in project["roles"].split("·") if t.strip()][:limit]
+
+
+def tile(project: dict, p: str = "", thumb: bool = True) -> str:
     href = f'{p}projects/{project["slug"]}.html'
-    hl = ""
-    if project.get("highlights"):
-        hl = f"""
-    <div class="highlights highlights--compact">
-      <p class="highlights__label">Project highlights</p>
-      <ul class="highlights__list">{highlight_items(project["highlights"])}</ul>
-    </div>"""
+    section = project["section"]
+    search = " ".join([
+        strip_tags(project["title"]), strip_tags(project["summary"]), strip_tags(project["roles"]),
+        strip_tags(project["org"]), strip_tags(SECTION_NAME[section]), " ".join(project.get("stack", [])),
+        " ".join(strip_tags(h[0] if isinstance(h, tuple) else h) for h in project.get("highlights", [])),
+        " ".join(strip_tags(v) for _, v in project["spec"]),
+        " ".join(strip_tags(b["title"]) + " " + " ".join(strip_tags(x) for x in b.get("bullets", [])) for b in project["blocks"]),
+    ]).lower()
+    search = " ".join(re.sub(r"[^a-z0-9+#.]+", " ", unescape(search)).split())
+    if "mysql" in search:
+        search += " sql"
+    search = f" {search} "
     media = ""
-    if not compact:
+    if thumb:
         if project.get("cover"):
-            cls = " card__media--contain" if project.get("fit") == "contain" else ""
-            inner = f'<img src="{p}{project["cover"]}" alt="{project["cover_alt"]}" loading="lazy" decoding="async">'
-        else:
-            cls = ""
-            inner = stat_block(project["stat"])
-        media = f'\n  <div class="card__media{cls}"><div class="card__plate">{inner}</div></div>'
-    kind = " card--feature" if feature else (" card--compact" if compact else "")
-    return f"""<article class="card{kind}">
-  <div class="card__body">
-    <p class="card__eyebrow"><span class="card__index">{index:02d}</span> <span class="card__org">{project["org"]}</span></p>
-    <h3 class="card__title"><a class="card__link" href="{href}">{project["title"]}</a></h3>
-    <p class="card__roles">{project["roles"]}</p>
-    <p class="card__summary">{project["summary"]}</p>{hl}
-    <span class="arrow-link card__more">View project <span aria-hidden="true">→</span></span>
-  </div>{media}
+            cls = " tile__media--contain" if project.get("fit") == "contain" else ""
+            media = f'<div class="tile__media{cls}"><img src="{p}{project["cover"]}" alt="" loading="lazy" decoding="async"></div>'
+        elif project.get("stat"):
+            kicker, value, _ = project["stat"]
+            media = f'<div class="tile__media tile__media--stat"><span class="tile__stat-kicker">{kicker}</span><span class="tile__stat-value">{value}</span></div>'
+    chips = "".join(f"<li>{t}</li>" for t in tags(project))
+    links = "".join(
+        f'<a href="{url}"{ext(url)}>{label}<span class="visually-hidden"> for {strip_tags(project["title"])}</span> <span aria-hidden="true">↗</span></a>'
+        for label, url in project.get("links", [])
+    )
+    links_html = f'<p class="tile__links">{links}</p>' if links else ""
+    return f"""<article class="tile" data-section="{section}" data-search="{search}">
+  {media}<div class="tile__body">
+    <p class="tile__eyebrow">{SECTION_NAME[section]}</p>
+    <h3 class="tile__title"><a class="tile__link" href="{href}">{project["title"]}</a></h3>
+    <p class="tile__summary">{project["summary"]}</p>
+    <ul class="tile__tags" aria-label="Tools">{chips}</ul>
+    {links_html}
+  </div>
 </article>"""
 
 
@@ -857,14 +895,20 @@ def bio(p: str = "") -> str:
         inner = f'<img src="{p}assets/profile.jpg" alt="Portrait of {NAME}" width="600" height="600" loading="lazy" decoding="async">'
     else:
         inner = '<span class="bio__monogram" aria-hidden="true">AK</span>'
+    stats = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in PLAYER_STATS)
     return f"""<div class="bio">
-      <div class="bio__photo">{inner}</div>
+      <div class="bio__photo-wrap">
+        <div class="bio__photo">{inner}</div>
+        <span class="bio__badge" aria-hidden="true">Player 1</span>
+      </div>
       <div class="bio__text">
         <h3 class="bio__name">{NAME}</h3>
         <p class="bio__role">{ROLE}</p>
         <p class="bio__intro">I’m a master’s student in Applied Data Science at USC (GPA 4.0), after a B.S. in Statistics and Data Science at UC Santa Barbara. I work across the whole path from data to product: statistical modeling and evaluation, machine learning on imbalanced, visual, and text data, retrieval-augmented LLM apps, and the interfaces that put them in front of people.</p>
+        <p class="bio__aside">I also like making things playful — my SBHacks-winning project was a Chrome extension that gamifies productivity with animated cats.</p>
       </div>
-    </div>"""
+    </div>
+    <dl class="player-stats" aria-label="Quick facts">{stats}</dl>"""
 
 
 def credentials(p: str = "") -> str:
@@ -873,8 +917,8 @@ def credentials(p: str = "") -> str:
         for school, degree, period in EDUCATION
     )
     awards = "".join(
-        f'<li class="award">{TROPHY}<span class="award__text"><strong>{event}</strong> <span class="award__standing">{standing}</span> <span class="award__project">{project}</span><span class="award__detail">{detail}</span></span></li>'
-        for event, standing, project, detail in AWARDS
+        f'<li class="award award--{rarity.lower()}">{TROPHY}<span class="award__text"><span class="award__rarity">★ {rarity}</span><strong>{event}</strong> <span class="award__standing">{standing}</span> <span class="award__project">{project}</span><span class="award__detail">{detail}</span></span></li>'
+        for event, standing, project, detail, rarity in AWARDS
     )
     return f"""<div class="credentials">
       <div>
@@ -882,73 +926,79 @@ def credentials(p: str = "") -> str:
         <ul class="credentials__list">{edu}</ul>
       </div>
       <div>
-        <p class="label">Awards &amp; recognition</p>
+        <p class="label">Achievements unlocked</p>
         <ul class="credentials__list">{awards}</ul>
       </div>
     </div>"""
 
 
+def tabs(label: str, items: list[tuple[str, str, str]]) -> str:
+    """Accessible tabs. Without JavaScript every panel shows, each under its own heading."""
+    buttons = "".join(
+        f'<button type="button" role="tab" class="tabs__tab" id="tab-{key}" aria-controls="{key}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=\"-1\""}>{name}</button>'
+        for i, (key, name, _) in enumerate(items)
+    )
+    panels = "".join(
+        f'<section class="tabs__panel" id="{key}" role="tabpanel" aria-labelledby="tab-{key}"><h2 class="tabs__heading">{name}</h2>{html}</section>'
+        for key, name, html in items
+    )
+    return f'<div class="tabs" data-tabs><div class="tabs__bar"><div class="tabs__list" role="tablist" aria-label="{label}">{buttons}</div></div>{panels}</div>'
+
+
 # -------------------------------------------------------------------- pages
 def write_home():
     featured = [p for p in PROJECTS if p.get("featured")]
-    more = [p for p in PROJECTS if p.get("home")]
-    marquee = "".join(f'<span>{k}</span><i aria-hidden="true">✳</i>' for k in MARQUEE * 2)
-    body = f"""<section class="cine" data-cine>
-  <div class="cine__backdrop" aria-hidden="true"><img src="assets/la-walk-live.jpg" alt="" decoding="async"></div>
+    quick = [
+        ("projects.html", "Projects", f"All {len(ALL)} projects, searchable and filterable"),
+        ("Angela_Kang_DS_Resume.pdf", "Data science résumé", "PDF · statistics and modeling"),
+        ("Angela_Kang_AI_Resume.pdf", "AI engineer résumé", "PDF · AI apps and systems"),
+        ("#contact", "Contact", "Email, LinkedIn, and GitHub"),
+    ]
+    quick_html = "".join(
+        f'<li><a class="quick__link" href="{href}"><strong>{label}</strong><span>{note}</span></a></li>'
+        for href, label, note in quick
+    )
+    sections = "".join(
+        f'<li><a href="projects.html#{key}">{name} <span>{len(BY_SECTION[key])}</span></a></li>'
+        for key, name, _ in SECTIONS
+    )
+    body = f"""<section class="cine cine--compact" data-cine>
+  <canvas class="stars" data-stars aria-hidden="true"></canvas>
   <div class="cine__stage">
     <div class="wrap">
-      <h1 class="cine__name">
-        <span class="cine__line"><span class="cine__reveal" style="--i:0">Angela</span></span>
-        <span class="cine__line"><span class="cine__reveal" style="--i:1">Kang</span></span>
-      </h1>
-      <p class="cine__role"><span class="cine__reveal" style="--i:2">{ROLE}</span></p>
+      <p class="pixel-tag cine__tag" aria-hidden="true">★ Player 1 · Ready</p>
+      <h1 class="cine__name">Angela <span class="cine__accent">Kang</span></h1>
+      <p class="cine__role">{ROLE}</p>
       <p class="cine__say">{INTRO}</p>
       <p class="cine__meta"><span>M.S. Applied Data Science, USC · GPA 4.0</span><span>Los Angeles · open to relocation</span></p>
-      <div class="cine__actions">
-        <a class="btn btn--primary" href="projects.html">View work</a>
-        <a class="btn" href="Angela_Kang_DS_Resume.pdf">Data science résumé</a>
-        <a class="btn" href="Angela_Kang_AI_Resume.pdf">AI engineer résumé</a>
-        <a class="btn" href="#contact">Contact</a>
-      </div>
-    </div>
-  </div>
-  <div class="cine__foot">
-    <div class="wrap cine__foot-inner">
-      <a class="cine__scroll" href="#featured-heading"><span>Scroll</span><i aria-hidden="true"></i></a>
-      <div class="cine__marquee" aria-hidden="true"><div class="cine__track" style="--marquee-duration:80s">{marquee}</div></div>
     </div>
   </div>
 </section>
-<section class="section" aria-labelledby="featured-heading">
+<nav class="wrap quick" aria-label="Quick links">
+  <ul class="quick__list">{quick_html}</ul>
+</nav>
+<section class="section section--tight" aria-labelledby="featured-heading">
   <div class="wrap">
     <div class="section__head">
-      <h2 class="section__title" id="featured-heading">Featured projects</h2>
-      <p class="section__note">{len(featured)} of {len(ALL)} projects</p>
+      <h2 class="section__title" id="featured-heading"><span class="lvl" aria-hidden="true">Lvl 01</span>Featured projects</h2>
+      <a class="arrow-link" href="projects.html">See all {len(ALL)} projects <span aria-hidden="true">→</span></a>
     </div>
-    <div class="card-grid">
-{chr(10).join(card(p, i + 1, feature=True) for i, p in enumerate(featured))}
+    <div class="tile-grid tile-grid--two">
+{chr(10).join(tile(p) for p in featured)}
+    </div>
+    <div class="browse">
+      <p class="browse__label">Browse by topic</p>
+      <ul class="browse__list">{sections}</ul>
     </div>
   </div>
 </section>
-<section class="section" aria-labelledby="more-heading">
+<section class="section section--tight" aria-labelledby="about-heading">
   <div class="wrap">
     <div class="section__head">
-      <h2 class="section__title" id="more-heading">More projects</h2>
-      <a class="arrow-link" href="projects.html">All work <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="card-grid">
-{chr(10).join(card(p, i + 1) for i, p in enumerate(more))}
-    </div>
-  </div>
-</section>
-<section class="section" aria-labelledby="about-heading">
-  <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title" id="about-heading">About</h2>
-      <a class="arrow-link" href="about.html">Full background <span aria-hidden="true">→</span></a>
+      <h2 class="section__title" id="about-heading"><span class="lvl" aria-hidden="true">Lvl 02</span>About me</h2>
+      <a class="arrow-link" href="about.html">Education, skills &amp; achievements <span aria-hidden="true">→</span></a>
     </div>
     {bio()}
-    {credentials()}
   </div>
 </section>"""
     (ROOT / "index.html").write_text(
@@ -957,43 +1007,36 @@ def write_home():
 
 
 def write_projects():
-    jump = "".join(
-        f'<a href="#{key}">{strip_tags(name).replace("&", "&amp;")}<span>{len(BY_SECTION[key])}</span></a>'
+    filters = '<button type="button" class="filter" data-filter="all" aria-pressed="true">All <span>' + str(len(ALL)) + "</span></button>" + "".join(
+        f'<button type="button" class="filter" data-filter="{key}" aria-pressed="false">{name} <span>{len(BY_SECTION[key])}</span></button>'
         for key, name, _ in SECTIONS
     )
-    blocks = []
-    n = 0
-    for key, name, note in SECTIONS:
-        items = BY_SECTION[key]
-        compact = key == "coursework"
-        cards = []
-        for p in items:
-            n += 1
-            cards.append(card(p, n, compact=compact))
-        grid = "card-grid card-grid--two" if compact else "card-grid"
-        blocks.append(f"""<section class="section" id="{key}" aria-labelledby="{key}-heading">
+    anchors = "".join(f'<span id="{key}" class="anchor"></span>' for key, _, _ in SECTIONS)
+    body = f"""<section class="hero hero--tight">
   <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title" id="{key}-heading">{name}</h2>
-      <p class="section__note">{len(items)} project{"s" if len(items) != 1 else ""}</p>
-    </div>
-    <p class="section__intro">{note}</p>
-    <div class="{grid}">
-{chr(10).join(cards)}
-    </div>
-  </div>
-</section>""")
-    body = f"""<section class="hero">
-  <div class="wrap">
-    <span class="hero__title">Work</span>
     <h1 class="hero__name">Projects</h1>
-    <p class="hero__intro">Applied AI, machine learning, systems, and research work. Each page breaks down what I personally built, how it was evaluated, and what the numbers were.</p>
-    <nav class="jump" aria-label="Project categories">{jump}</nav>
+    <p class="hero__intro">{len(ALL)} projects in applied AI, machine learning, systems, and research. Each project page explains what I built, how it was evaluated, and the results.</p>
   </div>
 </section>
-{chr(10).join(blocks)}"""
+<section class="section section--tight" aria-label="All projects">
+  <div class="wrap">
+    {anchors}
+    <div class="finder" data-finder>
+      <label class="finder__search">
+        <span class="visually-hidden">Search projects</span>
+        <input type="search" placeholder="Search by name or tool, e.g. Python, RAG, CUDA" data-search autocomplete="off">
+      </label>
+      <div class="finder__filters" role="group" aria-label="Filter by topic">{filters}</div>
+      <p class="finder__count" aria-live="polite" data-count>Showing all {len(ALL)} projects</p>
+    </div>
+    <div class="tile-grid" data-tiles>
+{chr(10).join(tile(p) for p in ORDER)}
+    </div>
+    <p class="finder__empty" data-empty hidden>No projects match. <button type="button" class="link-button" data-reset>Clear search and filters</button></p>
+  </div>
+</section>"""
     (ROOT / "projects.html").write_text(
-        page("projects.html", f"Work — {NAME}", f"{len(ALL)} projects by {NAME} in data science, machine learning, and AI engineering.", "work", body),
+        page("projects.html", f"Projects — {NAME}", f"{len(ALL)} projects by {NAME} in data science, machine learning, and AI engineering.", "work", body),
         encoding="utf-8",
     )
 
@@ -1016,18 +1059,7 @@ def write_about():
     docs = "".join(
         f'<a class="btn{" btn--primary" if i == 0 else ""}" href="{href}">{label}</a>' for i, (label, href) in enumerate(DOCUMENTS)
     )
-    body = f"""<section class="hero">
-  <div class="wrap">
-    <span class="hero__title">About</span>
-    <h1 class="hero__name">{NAME}</h1>
-    <p class="hero__intro">{INTRO}</p>
-    <div class="btn-row">{docs}</div>
-  </div>
-</section>
-<section class="section" aria-labelledby="background-heading">
-  <div class="wrap">
-    <div class="section__head"><h2 class="section__title" id="background-heading">Background</h2></div>
-    {bio()}
+    background = f"""{bio()}
     <div class="about-grid about-block">
       <div class="about-grid__lead">
         <p>The through line in my work is careful evaluation: a model, a pipeline, or a product should be judged by the decision it is meant to support.</p>
@@ -1044,42 +1076,28 @@ def write_about():
         </ul>
       </div>
     </div>
-    <div class="about-block">
-      <h3 class="label">Skills</h3>
-      <div class="skill-groups">{skills}</div>
-    </div>
-    {credentials()}
-  </div>
-</section>
-<section class="section" aria-labelledby="experience-heading">
+    {credentials()}"""
+    coursework = f"""<p class="section__note tabs__note">USC · GPA 4.0</p>{terms}
+    <div class="terms__group"><h3 class="terms__when">UCSB</h3><p class="terms__text">{UCSB_COURSES}</p></div>"""
+    documents = f"""<p class="section__intro tabs__intro">Two résumés for two kinds of role: one led by statistics and modeling, one led by AI applications and systems.</p>
+    <div class="btn-row">{docs}</div>"""
+    panels = tabs("About sections", [
+        ("background", "Background", background),
+        ("skills", "Skills", f'<div class="skill-groups">{skills}</div>'),
+        ("experience", "Experience", f'<ul class="def-list def-list--wide">{exp}</ul>'),
+        ("coursework", "Coursework", coursework),
+        ("documents", "Résumés &amp; transcript", documents),
+    ])
+    body = f"""<section class="hero hero--tight">
   <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title" id="experience-heading">Experience &amp; leadership</h2>
-      <p class="section__note">Team roles and wins</p>
-    </div>
-    <ul class="def-list def-list--wide">{exp}</ul>
-  </div>
-</section>
-<section class="section" aria-labelledby="coursework-heading">
-  <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title" id="coursework-heading">Graduate coursework</h2>
-      <p class="section__note">USC · GPA 4.0</p>
-    </div>
-    {terms}
-    <div class="terms__group"><h3 class="terms__when">UCSB</h3><p class="terms__text">{UCSB_COURSES}</p></div>
-  </div>
-</section>
-<section class="section" id="documents" aria-labelledby="documents-heading">
-  <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title" id="documents-heading">Résumés &amp; transcript</h2>
-      <p class="section__note">PDF</p>
-    </div>
-    <p class="section__intro">Two résumés for two kinds of role: one led by statistics and modeling, one led by AI applications and systems.</p>
+    <h1 class="hero__name">{NAME}</h1>
+    <p class="hero__intro">{INTRO}</p>
     <div class="btn-row">{docs}</div>
   </div>
-</section>"""
+</section>
+<div class="wrap section section--tight">
+  {panels}
+</div>"""
     (ROOT / "about.html").write_text(
         page("about.html", f"About — {NAME}", f"Background, education, skills, and coursework for {NAME}.", "about", body),
         encoding="utf-8",
@@ -1167,18 +1185,15 @@ def write_project(project: dict, prev: dict | None, nxt: dict | None):
     overview = "".join(f"<p>{x}</p>" for x in project["overview"])
     blocks = "\n".join(render_block(i + 1, b) for i, b in enumerate(project["blocks"]))
     note = project.get("contrib_note", "")
-    note_html = f'\n    <p class="section__note">{note}</p>' if note else ""
-    results = f"""<section class="wrap section" style="padding-block:clamp(2.5rem,5vw,4rem) 0">
-  <div class="section__head"><h2 class="section__title">Results</h2></div>
-  <div class="highlights highlights--page"><ul class="highlights__list">{highlight_items(project["results"], with_cat=True)}</ul></div>
-</section>"""
-    links_sec = ""
+    note_html = f'<p class="section__note tabs__note">{note}</p>' if note else ""
+    results = f'<div class="highlights highlights--page"><ul class="highlights__list">{highlight_items(project["results"], with_cat=True)}</ul></div>'
     if btns:
-        links_sec = f"""
-<section class="wrap section" style="padding-block:clamp(2.5rem,5vw,4rem) 0">
-  <div class="section__head"><h2 class="section__title">Links</h2></div>
-  <div class="btn-row">{btns}</div>
-</section>"""
+        results += f'<h3 class="label tabs__sub">Links</h3><div class="btn-row">{btns}</div>'
+    panels = tabs("Project sections", [
+        ("overview", "Overview", f'<div class="prose">{overview}</div>'),
+        ("built", "What I built", note_html + blocks),
+        ("results", "Results", results),
+    ])
     pager = '<nav class="wrap pager" aria-label="More projects">'
     if prev:
         pager += f'\n  <a href="{prev["slug"]}.html"><span class="label">Previous</span><strong>{prev["title"]}</strong></a>'
@@ -1186,7 +1201,7 @@ def write_project(project: dict, prev: dict | None, nxt: dict | None):
         pager += f'\n  <a class="pager__next" href="{nxt["slug"]}.html"><span class="label">Next</span><strong>{nxt["title"]}</strong></a>'
     pager += "\n</nav>"
 
-    body = f"""<div class="wrap breadcrumb"><a href="../projects.html#{project["section"]}">← All work</a></div>
+    body = f"""<div class="wrap breadcrumb"><a href="../projects.html#{project["section"]}">← All projects</a></div>
 <section class="wrap project-head">
   <span class="project-head__eyebrow">{SECTION_NAME[project["section"]]} · {project["org"]}</span>
   <h1 class="project-head__title">{project["title"]}</h1>
@@ -1194,17 +1209,9 @@ def write_project(project: dict, prev: dict | None, nxt: dict | None):
 </section>
 <div class="wrap"><dl class="spec">{spec}</dl></div>
 {cover}
-<section class="wrap section" style="padding-block:clamp(2.5rem,5vw,3.5rem)">
-  <h2 class="label" style="margin-bottom:1rem">Overview</h2>
-  <div class="prose">{overview}</div>
-</section>
-<section class="wrap" aria-labelledby="contrib-heading">
-  <div class="section__head" style="margin-bottom:0">
-    <h2 class="section__title" id="contrib-heading">My contributions</h2>{note_html}
-  </div>
-{blocks}
-</section>
-{results}{links_sec}
+<div class="wrap section section--tight">
+  {panels}
+</div>
 {pager}"""
     image = project.get("cover", "assets/la-walk-live.jpg")
     (ROOT / "projects" / f'{project["slug"]}.html').write_text(
@@ -1216,9 +1223,9 @@ def write_project(project: dict, prev: dict | None, nxt: dict | None):
 def write_extras():
     body = """<section class="wrap error-page">
   <p class="label">Error 404</p>
-  <h1>Page not found</h1>
-  <p>That page has moved or never existed.</p>
-  <div class="btn-row"><a class="btn btn--primary" href="index.html">Home</a><a class="btn" href="projects.html">All work</a></div>
+  <h1 class="error-page__title">Game over</h1>
+  <p>That page has moved or never existed. Continue?</p>
+  <div class="btn-row"><a class="btn btn--primary" href="index.html">► Yes, go home</a><a class="btn" href="projects.html">All projects</a></div>
 </section>"""
     (ROOT / "404.html").write_text(page("404.html", f"Page not found — {NAME}", "Page not found.", "", body), encoding="utf-8")
     urls = ["", "projects.html", "about.html"] + [f'projects/{p["slug"]}.html' for p in ORDER]
