@@ -879,7 +879,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .about-block { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: clamp(1.5rem, 3vw, 2rem); border-top: 1px solid var(--line); }
 .about-block > .label { display: block; margin-bottom: 1rem; }
 .skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem 2.5rem; }
-.skill-groups h4 { font-size: 0.9375rem; margin-bottom: 0.75rem; }
+.skill-groups h3 { font-size: 0.9375rem; margin-bottom: 0.75rem; }
 
 .def-list { display: grid; gap: 1rem; }
 .def-list li {
@@ -1263,7 +1263,7 @@ html.arcade .project-head__title, html.arcade .hero__name { font-size: clamp(1.5
   font-size: 1rem;
 }
 .finder__search input::placeholder { color: var(--faint); }
-.finder__search input:focus { outline: none; border-color: var(--accent); box-shadow: 4px 4px 0 var(--accent-2); }
+.finder__search input:focus { outline: 2px solid var(--accent-text); outline-offset: 3px; border-color: var(--accent); box-shadow: 4px 4px 0 var(--accent-2); }
 .finder__filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .filter {
   padding: 0.5rem 0.85rem;
@@ -1327,7 +1327,11 @@ html.arcade .project-head__title, html.arcade .hero__name { font-size: clamp(1.5
 .tabs__tab:hover { color: var(--text); }
 .tabs__tab[aria-selected='true'] { color: var(--text); }
 .tabs__tab[aria-selected='true']::after { background: repeating-linear-gradient(90deg, var(--accent) 0 8px, var(--accent-2) 8px 16px); }
-.tabs { scroll-margin-top: 5rem; }
+.tabs,
+.tabs__panel,
+#contact,
+#main,
+.anchor { scroll-margin-top: 8rem; }
 .tabs__heading { font-size: var(--fs-h2); margin-bottom: 1.5rem; }
 .tabs__panel + .tabs__panel { margin-top: var(--section-gap); }
 .tabs__note { margin-bottom: 1.25rem; }

@@ -4,108 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beyond the Nearest Store — Angela Kang</title>
-  <meta name="description" content="A Los Angeles dashboard that separates supermarket access from convenience-store access, block group by block group.">
-  <link rel="canonical" href="https://angelaykang.github.io/professional/projects/la-walk-access.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Beyond the Nearest Store — Angela Kang">
-  <meta property="og:description" content="A Los Angeles dashboard that separates supermarket access from convenience-store access, block group by block group.">
-  <meta property="og:url" content="https://angelaykang.github.io/professional/projects/la-walk-access.html">
-  <meta property="og:image" content="https://angelaykang.github.io/professional/assets/la-walk-live.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0e0a14">
-  <script>document.documentElement.classList.add('js')</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Press+Start+2P&display=swap">
-  <link rel="stylesheet" href="../css/site.css?v=1797720146">
+  <link rel="canonical" href="https://angelaykang.github.io/projects/la-walk-access.html">
+  <meta http-equiv="refresh" content="0; url=/projects/la-walk-access.html">
+  <script>location.replace('/projects/la-walk-access.html')</script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap site-header__inner">
-    <a class="brand" href="../index.html">
-      <span class="brand__p1" aria-hidden="true">P1</span>
-      <span class="brand__name">Angela Kang</span>
-      <span class="brand__role">Data Science, Machine Learning &amp; AI</span>
-    </a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="../projects.html" aria-current="page">Projects</a>
-      <a href="../about.html">About</a>
-      <a href="#contact">Contact</a>
-      <a class="nav-pill" href="../about.html#documents">Résumé</a>
-    </nav>
-  </div>
-</header>
-<main id="main">
-<div class="wrap breadcrumb"><a href="../projects.html#applied">← All projects</a></div>
-<section class="wrap project-head">
-  <span class="project-head__eyebrow">Applied AI &amp; products · USC · DSCI 554</span>
-  <h1 class="project-head__title">Beyond the Nearest Store</h1>
-  <p class="project-head__subtitle">A Los Angeles dashboard that separates supermarket access from convenience-store access, block group by block group.</p>
-  <ul class="chips project-head__stack" aria-label="Tools"><li>React</li><li>Vite</li><li>deck.gl</li><li>OSMnx</li><li>OpenStreetMap</li><li>US Census TIGER</li></ul>
-  <div class="btn-row"><a class="btn btn--primary" href="https://dsci-554.github.io/project-20263-team-13/" target="_blank" rel="noopener noreferrer">Live demo <span class="ext" aria-hidden="true">↗</span></a><a class="btn" href="https://youtu.be/fQcOdxvJvFk" target="_blank" rel="noopener noreferrer">Demo video <span class="ext" aria-hidden="true">↗</span></a></div>
-</section>
-<div class="wrap"><dl class="spec"><div><dt>Role</dt><dd>Paper lead; demo scaffold</dd></div><div><dt>Team</dt><dd>Angela Kang, Evelyn Su, HsiangYu Tsai</dd></div><div><dt>Data</dt><dd>2,669 LA block groups</dd></div><div><dt>Course</dt><dd>DSCI 554 · Fall 2026</dd></div></dl></div>
-<div class="wrap" style="margin-top:clamp(1.75rem,4vw,2.75rem)">
-  <div class="video">
-    <button class="video__play" type="button" data-embed="https://www.youtube-nocookie.com/embed/fQcOdxvJvFk?rel=0&amp;modestbranding=1&amp;autoplay=1" data-title="Beyond the Nearest Store — demo video">
-      <img src="../assets/la-walk-live.jpg" alt="" loading="lazy" decoding="async">
-      <span class="video__button" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.14v13.72L19 12z"/></svg></span>
-      <span class="video__label">Beyond the Nearest Store — demo video</span>
-    </button>
-    <noscript><iframe class="video__frame" src="https://www.youtube-nocookie.com/embed/fQcOdxvJvFk?rel=0" title="Beyond the Nearest Store — demo video" loading="lazy" allowfullscreen></iframe></noscript>
-  </div>
-</div>
-<div class="wrap section section--tight">
-  <div class="tabs" data-tabs><div class="tabs__bar"><div class="tabs__list" role="tablist" aria-label="Project sections"><button type="button" role="tab" class="tabs__tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</button><button type="button" role="tab" class="tabs__tab" id="tab-built" aria-controls="built" aria-selected="false" tabindex="-1">What I built</button><button type="button" role="tab" class="tabs__tab" id="tab-results" aria-controls="results" aria-selected="false" tabindex="-1">Results</button></div></div><section class="tabs__panel" id="overview" role="tabpanel" aria-labelledby="tab-overview"><h2 class="tabs__heading">Overview</h2><div class="prose"><p>Public food-access maps often report supermarket reach alone. A block group can look well served because a corner store is close, even when a supermarket is a long walk away.</p><p>This project maps walk time on the street network to both the nearest supermarket and the nearest convenience store, then shows who can reach only a convenience store.</p></div></section><section class="tabs__panel" id="built" role="tabpanel" aria-labelledby="tab-built"><h2 class="tabs__heading">What I built</h2><p class="section__note tabs__note">Paper lead · Demo scaffold</p><section class="block">
-  <div class="block__head">
-    <span class="block__index" aria-hidden="true">01</span>
-    <h3 class="block__title">Paper</h3>
-    <p class="block__subtitle">Team lead for the write-up</p>
-  </div>
-  <div class="block__body"><ul class="bullets"><li>Wrote the full draft: abstract, introduction, related work, data, design and implementation, results, and conclusion.</li><li>Framed the store-type gap and the 15-versus-30-minute walk bands with the team.</li></ul></div>
-</section>
-<section class="block">
-  <div class="block__head">
-    <span class="block__index" aria-hidden="true">02</span>
-    <h3 class="block__title">Interactive demo</h3>
-    <p class="block__subtitle">React, Vite, and deck.gl</p>
-  </div>
-  <div class="block__body"><ul class="bullets"><li>Started the app: the first reachability choropleths, the control panel, data loading, and early store and route layers.</li><li>Helped outline the video storyboard and checked the slides against the paper and the live demo.</li></ul></div>
-  <div class="block__media"><div class="media media-grid"><figure><img src="../assets/la-walk-access-detail.png" alt="Store-access view of the Los Angeles dashboard" loading="lazy" decoding="async"><figcaption>Challenge 2: who reaches only a convenience store.</figcaption></figure></div></div>
-</section></section><section class="tabs__panel" id="results" role="tabpanel" aria-labelledby="tab-results"><h2 class="tabs__heading">Results</h2><div class="highlights highlights--page"><ul class="highlights__list"><li class="highlight"><span class="highlight__text">60.3% of routed residents can walk to a supermarket within 15 minutes; 32.5% need 15–30 minutes</span><span class="highlight__cat">Finding</span></li><li class="highlight"><span class="highlight__text">At a 15-minute cutoff, 20.5% of residents reach only a convenience store; at 30 minutes, 4.3%</span><span class="highlight__cat">Finding</span></li><li class="highlight"><span class="highlight__text">Live demo, demo video, and project paper</span><span class="highlight__cat">Deliverable</span></li></ul></div><h3 class="label tabs__sub">Links</h3><div class="btn-row"><a class="btn btn--primary" href="https://dsci-554.github.io/project-20263-team-13/" target="_blank" rel="noopener noreferrer">Live demo <span class="ext" aria-hidden="true">↗</span></a><a class="btn" href="https://youtu.be/fQcOdxvJvFk" target="_blank" rel="noopener noreferrer">Demo video <span class="ext" aria-hidden="true">↗</span></a></div></section></div>
-</div>
-<nav class="wrap pager" aria-label="More projects">
-  <a href="scout.html"><span class="label">Previous</span><strong>Scout</strong></a>
-  <a class="pager__next" href="hangout.html"><span class="label">Next</span><strong>Hangout</strong></a>
-</nav>
-</main>
-<section class="contact" id="contact">
-  <div class="wrap">
-    <p class="pixel-tag">► Player 2, press start</p>
-    <h2 class="contact__title">Hiring for data, ML, or AI?<br>Let’s talk.</h2>
-    <p class="contact__lede">I’m looking for full-time data science, machine learning, and AI engineering roles from mid-2027. Based in Los Angeles and open to relocation.</p>
-    <a class="contact__email" href="mailto:angelakang02@gmail.com">angelakang02@gmail.com</a>
-    <div class="contact__links">
-      <a class="btn" href="https://www.linkedin.com/in/angelaykang/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a class="btn" href="https://github.com/angelaykang" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="btn" href="../Angela_Kang_DS_Resume.pdf">Data science résumé</a>
-      <a class="btn" href="../Angela_Kang_AI_Resume.pdf">AI engineer résumé</a>
-    </div>
-  </div>
-</section>
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© 2026 Angela Kang · Built with ♥ and lots of Python</span>
-    <span><a href="mailto:angelakang02@gmail.com">angelakang02@gmail.com</a> · <a href="tel:+17073447116">+1 (707) 344-7116</a></span>
-    <span class="site-footer__secret">psst… ↑ ↑ ↓ ↓ ← → ← → B A</span>
-  </div>
-</footer>
-<div class="toast" role="status" aria-live="polite" hidden>
-  <p class="toast__kicker">★ Achievement unlocked</p>
-  <p class="toast__title">Secret level found</p>
-  <p class="toast__text">Arcade mode is on. Enter the code again to turn it off.</p>
-</div>
-<script src="../js/site.js?v=1797720146" defer></script>
+  <p>This page has moved to <a href="/projects/la-walk-access.html">/projects/la-walk-access.html</a>.</p>
 </body>
 </html>

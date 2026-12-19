@@ -5,15 +5,14 @@ import re
 from html import escape, unescape
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 VERSION = max(int((ROOT / f).stat().st_mtime) for f in ("css/site.css", "js/site.js"))
-SITE_URL = "https://angelaykang.github.io/professional/"
+SITE_URL = "https://angelaykang.github.io/"
 NAME = "Angela Kang"
 ROLE = "Data Science, Machine Learning &amp; AI"
 EMAIL = "angelakang02@gmail.com"
 GITHUB = "https://github.com/angelaykang"
 LINKEDIN = "https://www.linkedin.com/in/angelaykang/"
-PHONE = ("+1 (707) 344-7116", "tel:+17073447116")
 INTRO = (
     "I build statistical models, machine learning systems, and AI applications — "
     "from evaluation that matches the real cost of an error, to products people can open and use."
@@ -51,6 +50,9 @@ PROJECTS = [
         "roles": "Product Lead · React · React Native · FastAPI",
         "summary": "A web and Android platform that catches client requests that fall outside a freelancer’s contract, while the conversation is still happening.",
         "highlights": ["Product lead on a 3-person team", "Web app + Android app", "RAG over contract clauses", "GPT-4o-mini scope check"],
+        "cover": "assets/scout-chat.jpg",
+        "cover_alt": "Scout chat on a phone: project threads, an in-progress change order, and a private scope tip",
+        "fit": "contain",
         "stat": ("Scope Guardian", "Scope creep", "Flagged in the chat, before the extra work is done."),
         "spec": [("Role", "Product Lead"), ("Team", "3 people"), ("Platforms", "Web, Android"), ("Model", "GPT-4o-mini"), ("Retrieval", "ChromaDB")],
         "stack": ["React (Vite)", "React Native", "FastAPI", "WebSocket", "ChromaDB", "GPT-4o-mini"],
@@ -85,12 +87,13 @@ PROJECTS = [
                     ("Judge", "GPT-4o-mini decides whether the request is out of scope."),
                     ("Act", "The freelancer sees an alert and can raise a change order."),
                 ],
+                "media": [("assets/scout-scope.jpg", "Scout chat showing a private scope tip after a client message", "Private scope tip in the project chat.")],
             },
         ],
         "results": [
             ("A working web and Android flow, from onboarding through chat to scope alerts tied to the contract", "Product"),
         ],
-        "links": [],
+        "links": [("Team GitHub", "https://github.com/dylanachen/Scout")],
     },
     {
         "slug": "la-walk-access",
@@ -131,7 +134,7 @@ PROJECTS = [
                     "Started the app: the first reachability choropleths, the control panel, data loading, and early store and route layers.",
                     "Helped outline the video storyboard and checked the slides against the paper and the live demo.",
                 ],
-                "media": [("assets/la-walk-access-detail.png", "Store-access view of the Los Angeles dashboard", "Challenge 2: who reaches only a convenience store.")],
+                "media": [("assets/la-walk-access-detail.jpg", "Store-access view of the Los Angeles dashboard", "Challenge 2: who reaches only a convenience store.")],
             },
         ],
         "results": [
@@ -177,12 +180,11 @@ PROJECTS = [
             },
         ],
         "results": [("The web app is live, including Google sign-in and calendar free/busy for the host account", "Shipped")],
-        "links": [("Live web app", "https://hangout-3h7.pages.dev")],
+        "links": [("Live web app", "https://hangout-3h7.pages.dev"), ("GitHub", "https://github.com/angelaykang/hangoutapp")],
     },
     {
         "slug": "ai-group-chat",
         "section": "applied",
-        "home": True,
         "org": "Applied AI",
         "title": "AI Group Chat",
         "roles": "Full-stack · FastAPI · MySQL · WebSocket · Llama 3",
@@ -280,7 +282,6 @@ PROJECTS = [
     {
         "slug": "pdf-chat",
         "section": "ml",
-        "home": True,
         "org": "Applied AI · 3-person team",
         "title": "PDF Chat",
         "roles": "LangChain · FAISS · RAG · llama.cpp",
@@ -320,7 +321,6 @@ PROJECTS = [
     {
         "slug": "jute-pest",
         "section": "ml",
-        "home": True,
         "org": "Computer vision",
         "title": "Jute Pest Classification",
         "roles": "TensorFlow · Keras · Transfer learning",
@@ -358,7 +358,7 @@ PROJECTS = [
                     ],
                     "best": 0,
                 },
-                "media": [("assets/jute-confusion.png", "DenseNet201 confusion matrix on the jute pest test set", "DenseNet201 confusion matrix, 17 classes.")],
+                "media": [("assets/jute-confusion.jpg", "DenseNet201 confusion matrix on the jute pest test set", "DenseNet201 confusion matrix, 17 classes.")],
                 "note": "With frozen backbones, the ResNets and EfficientNet transferred poorly to insect images; fine-tuning the later layers is the obvious next test.",
             },
         ],
@@ -373,7 +373,7 @@ PROJECTS = [
         "roles": "Python · gensim · MySQL · scikit-learn",
         "summary": "A scheduled pipeline that collects career-subreddit posts, then compares document embeddings by how well they cluster.",
         "highlights": ["Word2Vec bins: silhouette 0.31", "Doc2Vec: silhouette 0.13", "~5,000 posts, 4 subreddits"],
-        "cover": "assets/reddit-clusters.png",
+        "cover": "assets/reddit-clusters.jpg",
         "cover_alt": "Two-dimensional PCA view of Reddit post clusters",
         "fit": "contain",
         "spec": [("Role", "Pipeline and Doc2Vec experiments"), ("Team", "Dylan Chen, Angela Kang, Vincent-Daniel Yun"), ("Sources", "4 tech-career subreddits"), ("Store", "MySQL"), ("Eval", "Cosine silhouette, KMeans")],
@@ -434,7 +434,6 @@ PROJECTS = [
     {
         "slug": "cuda",
         "section": "systems",
-        "home": True,
         "org": "GPU computing",
         "title": "CUDA Matrix Multiply &amp; Convolution",
         "roles": "C · CUDA · cuBLAS · Python ctypes",
@@ -473,14 +472,13 @@ PROJECTS = [
     {
         "slug": "covid-sql",
         "section": "systems",
-        "home": True,
         "org": "Data systems",
         "title": "COVID Custom SQL Engine",
         "roles": "Python (no pandas) · Streamlit · Plotly",
-        "summary": "Core database operations built from scratch, then run on a 350,000-row COVID dataset behind a live dashboard.",
-        "highlights": [("Live Streamlit dashboard", "https://covid-custom-sql-engine.streamlit.app/"), "350K rows · 92 MB", "No pandas, no SQL engine"],
-        "stat": ("Custom column store", "350K rows", "Filter, project, group, and hash-join, written from scratch."),
-        "spec": [("Role", "Engine and dashboard"), ("Operations", "Parse, filter, project, group, join"), ("Data", "350,000 rows, 92 MB"), ("Deploy", "Streamlit Cloud")],
+        "summary": "Core database operations built from scratch, then run on a 333,420-row COVID dataset behind a live dashboard.",
+        "highlights": [("Live Streamlit dashboard", "https://covid-custom-sql-engine.streamlit.app/"), "333,420 rows", "No pandas, no SQL engine"],
+        "stat": ("Custom column store", "333K rows", "Filter, project, group, and hash-join, written from scratch."),
+        "spec": [("Role", "Engine and dashboard"), ("Operations", "Parse, filter, project, group, join"), ("Data", "333,420 rows"), ("Deploy", "Streamlit Cloud")],
         "stack": ["Python", "Streamlit", "Plotly", "Hash join", "Our World in Data"],
         "overview": ["Built to understand how a SQL engine works: every operation is written by hand on a custom column-based table, then used to power a real dashboard."],
         "contrib_note": "Engine · Dashboard",
@@ -638,7 +636,7 @@ PROJECTS = [
         "title": "Student Performance", "roles": "PCA · Ridge · Lasso",
         "summary": "Predicts final math grades for 395 students after exploratory analysis and PCA.",
         "highlights": ["UCI Student Performance, math", "Linear, Ridge, Lasso"],
-        "cover": "assets/student-pca.png", "cover_alt": "PCA projection of student features colored by final grade", "fit": "contain",
+        "cover": "assets/student-pca.jpg", "cover_alt": "PCA projection of student features colored by final grade", "fit": "contain",
         "stack": ["Python", "scikit-learn", "PCA"],
         "spec": [("Role", "Modeling"), ("Students", "395"), ("Target", "Final grade (G3)"), ("Methods", "PCA, linear, Ridge, Lasso")],
         "overview": ["Predicts final grade from demographic, social, and academic features."],
@@ -651,7 +649,7 @@ PROJECTS = [
         "title": "Vertebral Column Classification", "roles": "KNN from scratch · Distance metrics",
         "summary": "Classifies normal versus abnormal vertebral columns with a KNN implementation written from scratch.",
         "highlights": ["Euclidean to Mahalanobis", "310 patients, 6 features"],
-        "cover": "assets/vertebral-pairplot.png", "cover_alt": "Pairwise plots of vertebral column features", "fit": "contain",
+        "cover": "assets/vertebral-pairplot.jpg", "cover_alt": "Pairwise plots of vertebral column features", "fit": "contain",
         "stack": ["Python", "NumPy"],
         "spec": [("Role", "Implementation"), ("Patients", "310"), ("Features", "6 biomechanical"), ("Split", "210 train / 100 test")],
         "overview": ["The classifier is written from scratch so distance metrics can be compared directly."],
@@ -723,7 +721,6 @@ UCSB_COURSES = "Probability and statistics, machine learning, multivariate analy
 DOCUMENTS = [
     ("Data science résumé", "Angela_Kang_DS_Resume.pdf"),
     ("AI engineer résumé", "Angela_Kang_AI_Resume.pdf"),
-    ("USC transcript", "Angela_Kang_Transcript.pdf"),
 ]
 
 
@@ -775,7 +772,7 @@ def contact(p: str) -> str:
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 {NAME} · Built with ♥ and lots of Python</span>
-    <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{PHONE[1]}">{PHONE[0]}</a></span>
+    <span><a href="mailto:{EMAIL}">{EMAIL}</a></span>
     <span class="site-footer__secret">psst… ↑ ↑ ↓ ↓ ← → ← → B A</span>
   </div>
 </footer>
@@ -786,10 +783,10 @@ def contact(p: str) -> str:
 </div>"""
 
 
-def page(path: str, title: str, description: str, current: str, body: str, image: str = "assets/la-walk-live.jpg") -> str:
+def page(path: str, title: str, description: str, current: str, body: str, image: str = "assets/la-walk-live.jpg", absolute: bool = False, extra_head: str = "") -> str:
     depth = path.count("/")
-    p = "../" * depth
-    url = SITE_URL + ("" if path == "index.html" else path)
+    p = "/" if absolute else "../" * depth
+    url = SITE_URL + ("" if path in ("index.html", "404.html") else path)
     desc = escape(strip_tags(description), quote=True)
     t = escape(strip_tags(title), quote=True)
     return f"""<!doctype html>
@@ -800,6 +797,7 @@ def page(path: str, title: str, description: str, current: str, body: str, image
   <title>{t}</title>
   <meta name="description" content="{desc}">
   <link rel="canonical" href="{url}">
+  <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{t}">
   <meta property="og:description" content="{desc}">
@@ -812,6 +810,7 @@ def page(path: str, title: str, description: str, current: str, body: str, image
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Press+Start+2P&display=swap">
   <link rel="stylesheet" href="{p}css/site.css?v={VERSION}">
+  {extra_head}
 </head>
 <body>
 {header(p, current)}
@@ -868,7 +867,8 @@ def tile(project: dict, p: str = "", thumb: bool = True) -> str:
     if thumb:
         if project.get("cover"):
             cls = " tile__media--contain" if project.get("fit") == "contain" else ""
-            media = f'<div class="tile__media{cls}"><img src="{p}{project["cover"]}" alt="" loading="lazy" decoding="async"></div>'
+            alt = escape(strip_tags(project.get("cover_alt") or project["title"]), quote=True)
+            media = f'<div class="tile__media{cls}"><img src="{p}{project["cover"]}" alt="{alt}" loading="lazy" decoding="async"></div>'
         elif project.get("stat"):
             kicker, value, _ = project["stat"]
             media = f'<div class="tile__media tile__media--stat"><span class="tile__stat-kicker">{kicker}</span><span class="tile__stat-value">{value}</span></div>'
@@ -1001,8 +1001,19 @@ def write_home():
     {bio()}
   </div>
 </section>"""
+    json_ld = (
+        '<script type="application/ld+json">'
+        '{"@context":"https://schema.org","@type":"Person","name":"Angela Kang",'
+        '"url":"https://angelaykang.github.io/","email":"mailto:angelakang02@gmail.com",'
+        '"jobTitle":"Data Science, Machine Learning and AI",'
+        '"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Southern California"},'
+        '{"@type":"CollegeOrUniversity","name":"University of California, Santa Barbara"}],'
+        '"sameAs":["https://github.com/angelaykang","https://www.linkedin.com/in/angelaykang/"]}'
+        "</script>"
+    )
     (ROOT / "index.html").write_text(
-        page("index.html", f"{NAME} — Data Science, Machine Learning & AI", INTRO, "home", body), encoding="utf-8"
+        page("index.html", f"{NAME} — Data Science, Machine Learning & AI", INTRO, "home", body, extra_head=json_ld),
+        encoding="utf-8",
     )
 
 
@@ -1018,8 +1029,9 @@ def write_projects():
     <p class="hero__intro">{len(ALL)} projects in applied AI, machine learning, systems, and research. Each project page explains what I built, how it was evaluated, and the results.</p>
   </div>
 </section>
-<section class="section section--tight" aria-label="All projects">
+<section class="section section--tight" aria-labelledby="all-projects-heading">
   <div class="wrap">
+    <h2 class="visually-hidden" id="all-projects-heading">All projects</h2>
     {anchors}
     <div class="finder" data-finder>
       <label class="finder__search">
@@ -1043,7 +1055,7 @@ def write_projects():
 
 def write_about():
     skills = "".join(
-        f'<div><h4>{group}</h4><ul class="chips">{"".join(f"<li>{s}</li>" for s in items)}</ul></div>'
+        f'<div><h3>{group}</h3><ul class="chips">{"".join(f"<li>{s}</li>" for s in items)}</ul></div>'
         for group, items in SKILLS
     )
     exp = "".join(
@@ -1064,7 +1076,7 @@ def write_about():
       <div class="about-grid__lead">
         <p>The through line in my work is careful evaluation: a model, a pipeline, or a product should be judged by the decision it is meant to support.</p>
         <p>That is why the truck-failure model is scored on missed failures rather than accuracy, why the LA dashboard separates supermarkets from corner stores, and why the label-efficiency study measures what each label is worth.</p>
-        <p>I also like building the thing people actually touch — Scout, Hangout, and AI Group Chat are all apps a person can open, not just notebooks.</p>
+        <p>I also like building the thing people actually touch. Hangout and AI Group Chat are live apps, and Scout’s team repository and screenshots are public.</p>
       </div>
       <div>
         <h3 class="label">Focus areas</h3>
@@ -1084,9 +1096,9 @@ def write_about():
     panels = tabs("About sections", [
         ("background", "Background", background),
         ("skills", "Skills", f'<div class="skill-groups">{skills}</div>'),
-        ("experience", "Experience", f'<ul class="def-list def-list--wide">{exp}</ul>'),
+        ("experience", "Selected work", f'<ul class="def-list def-list--wide">{exp}</ul>'),
         ("coursework", "Coursework", coursework),
-        ("documents", "Résumés &amp; transcript", documents),
+        ("documents", "Résumés", documents),
     ])
     body = f"""<section class="hero hero--tight">
   <div class="wrap">
@@ -1168,7 +1180,7 @@ def write_project(project: dict, prev: dict | None, nxt: dict | None):
         cover = f"""<div class="wrap" style="margin-top:clamp(1.75rem,4vw,2.75rem)">
   <div class="video">
     <button class="video__play" type="button" data-embed="https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;modestbranding=1&amp;autoplay=1" data-title="{vtitle}">
-      <img src="../{poster}" alt="" loading="lazy" decoding="async">
+      <img src="../{poster}" alt="{escape(strip_tags(project.get('cover_alt') or vtitle), quote=True)}" loading="lazy" decoding="async">
       <span class="video__button" aria-hidden="true">{PLAY}</span>
       <span class="video__label">{vtitle}</span>
     </button>
@@ -1220,20 +1232,68 @@ def write_project(project: dict, prev: dict | None, nxt: dict | None):
     )
 
 
+def redirect_page(path: str, title: str, canonical: str) -> str:
+    dest = escape(path, quote=True)
+    canon = escape(canonical, quote=True)
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(title)}</title>
+  <link rel="canonical" href="{canon}">
+  <meta http-equiv="refresh" content="0; url={dest}">
+  <script>location.replace({path!r})</script>
+</head>
+<body>
+  <p>This page has moved to <a href="{dest}">{dest}</a>.</p>
+</body>
+</html>
+"""
+
+
+def write_legacy_redirects():
+    legacy = ROOT / "professional"
+    (legacy / "projects").mkdir(parents=True, exist_ok=True)
+    mapping = {
+        "index.html": ("/", SITE_URL),
+        "about.html": ("/about.html", SITE_URL + "about.html"),
+        "projects.html": ("/projects.html", SITE_URL + "projects.html"),
+        "404.html": ("/404.html", SITE_URL + "404.html"),
+        "sitemap.xml": ("/sitemap.xml", SITE_URL + "sitemap.xml"),
+    }
+    for name, (path, canonical) in mapping.items():
+        (legacy / name).write_text(redirect_page(path, f"{NAME} — portfolio", canonical), encoding="utf-8")
+    for project in ORDER:
+        path = f'/projects/{project["slug"]}.html'
+        (legacy / "projects" / f'{project["slug"]}.html').write_text(
+            redirect_page(path, f'{project["title"]} — {NAME}', SITE_URL + path.lstrip("/")),
+            encoding="utf-8",
+        )
+
+
 def write_extras():
     body = """<section class="wrap error-page">
   <p class="label">Error 404</p>
   <h1 class="error-page__title">Game over</h1>
   <p>That page has moved or never existed. Continue?</p>
-  <div class="btn-row"><a class="btn btn--primary" href="index.html">► Yes, go home</a><a class="btn" href="projects.html">All projects</a></div>
+  <div class="btn-row"><a class="btn btn--primary" href="/index.html">► Yes, go home</a><a class="btn" href="/projects.html">All projects</a></div>
 </section>"""
-    (ROOT / "404.html").write_text(page("404.html", f"Page not found — {NAME}", "Page not found.", "", body), encoding="utf-8")
+    (ROOT / "404.html").write_text(
+        page("404.html", f"Page not found — {NAME}", "Page not found.", "", body, absolute=True),
+        encoding="utf-8",
+    )
     urls = ["", "projects.html", "about.html"] + [f'projects/{p["slug"]}.html' for p in ORDER]
     sitemap = "".join(f"\n  <url><loc>{SITE_URL}{u}</loc></url>" for u in urls)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sitemap}\n</urlset>\n',
         encoding="utf-8",
     )
+    (ROOT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n",
+        encoding="utf-8",
+    )
+    write_legacy_redirects()
 
 
 def main():
@@ -1243,7 +1303,7 @@ def main():
     for i, project in enumerate(ORDER):
         write_project(project, ORDER[i - 1] if i else None, ORDER[i + 1] if i + 1 < len(ORDER) else None)
     write_extras()
-    print(f"wrote {4 + len(ORDER)} pages")
+    print(f"wrote {4 + len(ORDER)} pages, plus robots.txt and /professional/ redirects")
 
 
 if __name__ == "__main__":

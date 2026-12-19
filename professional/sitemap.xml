@@ -1,27 +1,14 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://angelaykang.github.io/professional/</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/about.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/scout.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/la-walk-access.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/hangout.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/ai-group-chat.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/aps-failure.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/pdf-chat.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/jute-pest.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/reddit.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/learning-paradigms.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/cuda.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/covid-sql.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/repo-inspector.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/paper-airplane.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/career-chatbot-data.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/cnbc-scraper.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/time-series.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/anuran.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/medical-trees.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/student-performance.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/vertebral.html</loc></url>
-  <url><loc>https://angelaykang.github.io/professional/projects/power-plant.html</loc></url>
-</urlset>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angela Kang — portfolio</title>
+  <link rel="canonical" href="https://angelaykang.github.io/sitemap.xml">
+  <meta http-equiv="refresh" content="0; url=/sitemap.xml">
+  <script>location.replace('/sitemap.xml')</script>
+</head>
+<body>
+  <p>This page has moved to <a href="/sitemap.xml">/sitemap.xml</a>.</p>
+</body>
+</html>

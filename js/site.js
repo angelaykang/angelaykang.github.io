@@ -36,7 +36,7 @@
     if (!panel) return;
     selectTab(document.getElementById('tab-' + panel.id), false);
     var group = panel.closest('[data-tabs]');
-    (target === panel ? group : target).scrollIntoView({ block: 'start' });
+    group.scrollIntoView({ block: 'start' });
   }
   tabGroups.forEach(function (group) {
     var tabsInGroup = Array.prototype.slice.call(group.querySelectorAll('[role="tab"]'));
@@ -59,6 +59,7 @@
   if (tabGroups.length) {
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
+    window.addEventListener('load', openFromHash);
   }
 
   // Project search and topic filters.
