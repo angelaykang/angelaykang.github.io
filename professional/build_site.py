@@ -100,7 +100,7 @@ PROJECTS = [
         "slug": "la-walk-access",
         "section": "applied",
         "featured": True,
-        "org": "USC · DSCI 554",
+        "org": "Independent project · 3-person team",
         "title": "Beyond the Nearest Store",
         "roles": "Paper Lead · React · deck.gl · OSMnx",
         "summary": "A Los Angeles dashboard that separates supermarket access from convenience-store access, block group by block group.",
@@ -111,7 +111,7 @@ PROJECTS = [
         ],
         "cover": "assets/la-walk-live.jpg",
         "cover_alt": "Los Angeles dashboard: walk time to the nearest supermarket, by block group, with a 60.3% headline figure",
-        "spec": [("Role", "Paper lead; demo scaffold"), ("Team", "Angela Kang, Evelyn Su, HsiangYu Tsai"), ("Data", "2,669 LA block groups"), ("Course", "DSCI 554 · Fall 2026")],
+        "spec": [("Role", "Paper lead; demo scaffold"), ("Team", "Angela Kang, Evelyn Su, HsiangYu Tsai"), ("Data", "2,669 LA block groups"), ("Context", "Independent project")],
         "stack": ["React", "Vite", "deck.gl", "OSMnx", "OpenStreetMap", "US Census TIGER"],
         "video": ("fQcOdxvJvFk", "Beyond the Nearest Store — demo video"),
         "overview": [
@@ -179,7 +179,7 @@ PROJECTS = [
                 ],
             },
         ],
-        "results": [("The web app is live, including Google sign-in and calendar free/busy for the host account", "Shipped")],
+        "results": [("The web app is live, including Google sign-in and calendar free/busy for the host account (JS app — enable JavaScript to open the demo)", "Shipped")],
         "links": [("Live web app", "https://hangout-3h7.pages.dev"), ("GitHub", "https://github.com/angelaykang/hangoutapp")],
     },
     {
@@ -503,7 +503,7 @@ PROJECTS = [
                 ],
             },
         ],
-        "results": [("The dashboard is deployed and every query runs on the custom engine", "Shipped")],
+        "results": [("The dashboard is deployed and every query runs on the custom engine (live demo may take ~30s to wake on Streamlit Cloud)", "Shipped")],
         "links": [("Live demo", "https://covid-custom-sql-engine.streamlit.app/"), ("GitHub", "https://github.com/angelaykang/covid-custom-sql-engine")],
     },
     {
@@ -574,7 +574,7 @@ PROJECTS = [
     },
     # ------------------------------------------------------ coursework
     {
-        "slug": "career-chatbot-data", "section": "coursework", "org": "USC · DSCI 560 · 3-person team",
+        "slug": "career-chatbot-data", "section": "coursework", "org": "Independent project · 3-person team",
         "title": "Career Chatbot Data", "roles": "Greenhouse API · RemoteOK · OCR",
         "summary": "Collects pay ranges, job listings, and parsed resumes for a career chatbot.",
         "highlights": ["Three sources: pay, listings, resumes", "pdfplumber, with OCR for scans"],
@@ -586,7 +586,7 @@ PROJECTS = [
         "links": [("GitHub", "https://github.com/angelaykang/pylovers_lab2")],
     },
     {
-        "slug": "cnbc-scraper", "section": "coursework", "org": "USC · DSCI 560",
+        "slug": "cnbc-scraper", "section": "coursework", "org": "Independent project",
         "title": "CNBC News Scraper", "roles": "Selenium · BeautifulSoup · Ubuntu",
         "summary": "Scrapes CNBC world news on an Ubuntu VM and parses the pages into market and news tables.",
         "highlights": ["Selenium for the live pages", "BeautifulSoup into CSV"],
@@ -789,7 +789,9 @@ def contact(p: str) -> str:
 def page(path: str, title: str, description: str, current: str, body: str, image: str = "assets/la-walk-live.jpg", absolute: bool = False, extra_head: str = "") -> str:
     depth = path.count("/")
     p = "/" if absolute else "../" * depth
-    url = SITE_URL + ("" if path in ("index.html", "404.html") else path)
+    url = SITE_URL + ("" if path == "index.html" else path)
+    if path == "404.html":
+        extra_head = '<meta name="robots" content="noindex">\n  ' + extra_head
     desc = escape(strip_tags(description), quote=True)
     t = escape(strip_tags(title), quote=True)
     return f"""<!doctype html>
@@ -806,12 +808,18 @@ def page(path: str, title: str, description: str, current: str, body: str, image
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{SITE_URL}{image}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{t}">
+  <meta name="twitter:description" content="{desc}">
   <meta name="theme-color" content="#0e0a14">
+  <link rel="apple-touch-icon" href="{p}assets/profile.jpg">
+  <link rel="manifest" href="{p}site.webmanifest">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&family=Press+Start+2P&display=swap">
   <link rel="stylesheet" href="{p}css/site.css?v={VERSION}">
   {extra_head}
 </head>
@@ -871,7 +879,7 @@ def tile(project: dict, p: str = "", thumb: bool = True) -> str:
         if project.get("cover"):
             cls = " tile__media--contain" if project.get("fit") == "contain" else ""
             alt = escape(strip_tags(project.get("cover_alt") or project["title"]), quote=True)
-            media = f'<div class="tile__media{cls}"><img src="{p}{project["cover"]}" alt="{alt}" loading="lazy" decoding="async"></div>'
+            media = f'<div class="tile__media{cls}"><img src="{p}{project["cover"]}" alt="{alt}" width="800" height="450" loading="lazy" decoding="async"></div>'
         elif project.get("stat"):
             kicker, value, _ = project["stat"]
             media = f'<div class="tile__media tile__media--stat"><span class="tile__stat-kicker">{kicker}</span><span class="tile__stat-value">{value}</span></div>'
@@ -1083,7 +1091,7 @@ def write_about():
         for group, items in SKILLS
     )
     exp = "".join(
-        f'<li><strong>{org}<em>{role}</em></strong><span>{text}' + (f' <a href="{href}">Project →</a>' if href else "") + "</span></li>"
+        f'<li><strong>{org}<em>{role}</em></strong><span>{text}' + (f' <a href="{href}" aria-label="Project: {strip_tags(org)}">Project →<span class="visually-hidden"> — {org}</span></a>' if href else "") + "</span></li>"
         for org, role, text, href in EXPERIENCE
     )
     terms = "".join(
@@ -1148,7 +1156,8 @@ def render_table(t: dict) -> str:
         cls = ' class="is-best"' if r == t.get("best") else ""
         cells = "".join(f'<td{" class=\"num\"" if i in num else ""}>{c}</td>' for i, c in enumerate(row))
         rows.append(f"<tr{cls}>{cells}</tr>")
-    return f'<div class="table-wrap"><table class="data-table"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+    label = escape(strip_tags(t.get("caption") or "Comparison table"), quote=True)
+    return f'<div class="table-wrap"><table class="data-table" aria-label="{label}"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
 
 
 def render_block(i: int, b: dict) -> str:
@@ -1307,14 +1316,20 @@ def write_extras():
         page("404.html", f"Page not found — {NAME}", "Page not found.", "", body, absolute=True),
         encoding="utf-8",
     )
+    import datetime
+    today = datetime.date.today().isoformat()
     urls = ["", "projects.html", "about.html"] + [f'projects/{p["slug"]}.html' for p in ORDER]
-    sitemap = "".join(f"\n  <url><loc>{SITE_URL}{u}</loc></url>" for u in urls)
+    sitemap = "".join(f"\n  <url><loc>{SITE_URL}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sitemap}\n</urlset>\n',
         encoding="utf-8",
     )
     (ROOT / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n",
+        encoding="utf-8",
+    )
+    (ROOT / "site.webmanifest").write_text(
+        '{"name":"Angela Kang — Data Science, Machine Learning & AI","short_name":"Angela Kang","start_url":"/","display":"standalone","background_color":"#0e0a14","theme_color":"#0e0a14","icons":[{"src":"assets/profile.jpg","sizes":"600x600","type":"image/jpeg"}]}\n',
         encoding="utf-8",
     )
     write_legacy_redirects()

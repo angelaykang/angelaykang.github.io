@@ -12,12 +12,18 @@
   <meta property="og:description" content="Classifies 17 jute pest species from about 6,800 images, a task that normally needs a field expert.">
   <meta property="og:url" content="https://angelaykang.github.io/projects/jute-pest.html">
   <meta property="og:image" content="https://angelaykang.github.io/assets/jute-models.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jute Pest Classification — Angela Kang">
+  <meta name="twitter:description" content="Classifies 17 jute pest species from about 6,800 images, a task that normally needs a field expert.">
   <meta name="theme-color" content="#0e0a14">
+  <link rel="apple-touch-icon" href="../assets/profile.jpg">
+  <link rel="manifest" href="../site.webmanifest">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&family=Press+Start+2P&display=swap">
   <link rel="stylesheet" href="../css/site.css?v=1797721626">
   
 </head>
@@ -63,7 +69,7 @@
     <h3 class="block__title">Results</h3>
     <p class="block__subtitle">379-image test set</p>
   </div>
-  <div class="block__wide"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Model</th><th class="num" scope="col">Test accuracy</th><th class="num" scope="col">F1</th><th class="num" scope="col">AUC</th></tr></thead><tbody><tr class="is-best"><td>DenseNet201</td><td class="num">96.6%</td><td class="num">0.97</td><td class="num">0.999</td></tr><tr><td>VGG16</td><td class="num">83.1%</td><td class="num">0.82</td><td class="num">0.986</td></tr><tr><td>ResNet50</td><td class="num">25.3%</td><td class="num">0.21</td><td class="num">0.820</td></tr><tr><td>ResNet101</td><td class="num">25.1%</td><td class="num">0.25</td><td class="num">0.779</td></tr><tr><td>EfficientNetB0</td><td class="num">8.4%</td><td class="num">0.02</td><td class="num">0.592</td></tr></tbody></table></div><p class="block__note">With frozen backbones, the ResNets and EfficientNet transferred poorly to insect images; fine-tuning the later layers is the obvious next test.</p></div>
+  <div class="block__wide"><div class="table-wrap"><table class="data-table" aria-label="Comparison table"><thead><tr><th scope="col">Model</th><th class="num" scope="col">Test accuracy</th><th class="num" scope="col">F1</th><th class="num" scope="col">AUC</th></tr></thead><tbody><tr class="is-best"><td>DenseNet201</td><td class="num">96.6%</td><td class="num">0.97</td><td class="num">0.999</td></tr><tr><td>VGG16</td><td class="num">83.1%</td><td class="num">0.82</td><td class="num">0.986</td></tr><tr><td>ResNet50</td><td class="num">25.3%</td><td class="num">0.21</td><td class="num">0.820</td></tr><tr><td>ResNet101</td><td class="num">25.1%</td><td class="num">0.25</td><td class="num">0.779</td></tr><tr><td>EfficientNetB0</td><td class="num">8.4%</td><td class="num">0.02</td><td class="num">0.592</td></tr></tbody></table></div><p class="block__note">With frozen backbones, the ResNets and EfficientNet transferred poorly to insect images; fine-tuning the later layers is the obvious next test.</p></div>
   <div class="block__media"><div class="media media-grid"><figure><img src="../assets/jute-confusion.jpg" alt="DenseNet201 confusion matrix on the jute pest test set" loading="lazy" decoding="async"><figcaption>DenseNet201 confusion matrix, 17 classes.</figcaption></figure></div></div>
 </section></section><section class="tabs__panel" id="results" role="tabpanel" aria-labelledby="tab-results"><h2 class="tabs__heading">Results</h2><div class="highlights highlights--page"><ul class="highlights__list"><li class="highlight"><span class="highlight__text">DenseNet201 reached 96.6% test accuracy and F1 0.97, versus 83.1% for the next best model</span><span class="highlight__cat">Metric</span></li></ul></div><h3 class="label tabs__sub">Links</h3><div class="btn-row"><a class="btn btn--primary" href="https://github.com/angelaykang/jute-pest-classification" target="_blank" rel="noopener noreferrer">GitHub <span class="ext" aria-hidden="true">↗</span></a></div></section></div>
 </div>

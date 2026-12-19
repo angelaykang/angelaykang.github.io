@@ -12,12 +12,18 @@
   <meta property="og:description" content="Predicts truck air-pressure-system failures when only 1.67% of records are failures and a miss costs 50 times a false alarm.">
   <meta property="og:url" content="https://angelaykang.github.io/projects/aps-failure.html">
   <meta property="og:image" content="https://angelaykang.github.io/assets/la-walk-live.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="APS Failure Prediction — Angela Kang">
+  <meta name="twitter:description" content="Predicts truck air-pressure-system failures when only 1.67% of records are failures and a miss costs 50 times a false alarm.">
   <meta name="theme-color" content="#0e0a14">
+  <link rel="apple-touch-icon" href="../assets/profile.jpg">
+  <link rel="manifest" href="../site.webmanifest">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&family=Press+Start+2P&display=swap">
   <link rel="stylesheet" href="../css/site.css?v=1797721626">
   
 </head>
@@ -70,7 +76,7 @@
     <h3 class="block__title">Model comparison</h3>
     <p class="block__subtitle">16,000-record test set</p>
   </div>
-  <div class="block__wide"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Model</th><th class="num" scope="col">Accuracy</th><th class="num" scope="col">AUC</th><th class="num" scope="col">False neg.</th><th class="num" scope="col">False pos.</th></tr></thead><tbody><tr><td>Random Forest</td><td class="num">99.24%</td><td class="num">0.9928</td><td class="num">106</td><td class="num">15</td></tr><tr><td>Random Forest (balanced)</td><td class="num">98.91%</td><td class="num">0.9919</td><td class="num">160</td><td class="num">14</td></tr><tr><td>XGBoost</td><td class="num">99.22%</td><td class="num">0.9922</td><td class="num">98</td><td class="num">26</td></tr><tr class="is-best"><td>XGBoost + SMOTE</td><td class="num">99.31%</td><td class="num">0.9946</td><td class="num">66</td><td class="num">45</td></tr></tbody></table></div><p class="block__note">Trading 30 extra false alarms for 40 fewer missed failures is the right call when a miss costs 50 times as much.</p></div>
+  <div class="block__wide"><div class="table-wrap"><table class="data-table" aria-label="Comparison table"><thead><tr><th scope="col">Model</th><th class="num" scope="col">Accuracy</th><th class="num" scope="col">AUC</th><th class="num" scope="col">False neg.</th><th class="num" scope="col">False pos.</th></tr></thead><tbody><tr><td>Random Forest</td><td class="num">99.24%</td><td class="num">0.9928</td><td class="num">106</td><td class="num">15</td></tr><tr><td>Random Forest (balanced)</td><td class="num">98.91%</td><td class="num">0.9919</td><td class="num">160</td><td class="num">14</td></tr><tr><td>XGBoost</td><td class="num">99.22%</td><td class="num">0.9922</td><td class="num">98</td><td class="num">26</td></tr><tr class="is-best"><td>XGBoost + SMOTE</td><td class="num">99.31%</td><td class="num">0.9946</td><td class="num">66</td><td class="num">45</td></tr></tbody></table></div><p class="block__note">Trading 30 extra false alarms for 40 fewer missed failures is the right call when a miss costs 50 times as much.</p></div>
 </section></section><section class="tabs__panel" id="results" role="tabpanel" aria-labelledby="tab-results"><h2 class="tabs__heading">Results</h2><div class="highlights highlights--page"><ul class="highlights__list"><li class="highlight"><span class="highlight__text">Missed failures cut 38%, from 106 to 66, versus the baseline Random Forest</span><span class="highlight__cat">Metric</span></li><li class="highlight"><span class="highlight__text">Recall rose to 82%, and the dataset’s cost metric fell by 37%</span><span class="highlight__cat">Metric</span></li><li class="highlight"><span class="highlight__text">Test AUC 0.9946</span><span class="highlight__cat">Metric</span></li></ul></div><h3 class="label tabs__sub">Links</h3><div class="btn-row"><a class="btn btn--primary" href="https://github.com/angelaykang/aps-failure-prediction" target="_blank" rel="noopener noreferrer">GitHub <span class="ext" aria-hidden="true">↗</span></a></div></section></div>
 </div>
 <nav class="wrap pager" aria-label="More projects">
